@@ -128,7 +128,7 @@ export default function Landing({ navigate }: { navigate: Navigate }) {
     return `${cur?.start || s?.options?.dayStart || "09:00"} — ${cur?.end || s?.options?.dayEnd || "17:00"}`;
   };
 
-  /* شارات الثقة — تُستعمل في الهيرو والشريط المتحرك */
+  /* شارات الثقة — تُستعمل في الشريط المتحرك أسفل الهيرو */
   const trustBadges = [
     { icon: BadgeCheck, label: t("landing.trust1") },
     { icon: ShieldCheck, label: t("landing.trust2") },
@@ -141,65 +141,31 @@ export default function Landing({ navigate }: { navigate: Navigate }) {
       {/* ── الشريط الإعلاني الدوّار ── */}
       <AdBanner navigate={navigate} />
 
-      {/* ── الهيرو «Prism» — نص + مدار شعار عائم فوق شبكة نقطية وشفق دوّار ── */}
-      <section className="ait-hero relative rounded-[2.25rem] px-5 pb-24 pt-12 sm:px-10 sm:pt-16 sm:pb-28">
-        <div className="relative mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
-          {/* النص */}
-          <div className="space-y-6 text-center lg:text-start">
-            <span className="ait-chip inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-bold text-primary">
-              <Sparkles className="h-4 w-4" />
-              {t("landing.heroBadge")}
+      {/* ── الهيرو «Prism» — نص مركزي أنيق فوق شبكة نقطية وشفق دوّار ──
+          ★ v3.30.1: أُزيلت الشارات العائمة ومدار الشعار — بطاقة أنظف وأقصر بلا أي أثر وظيفي */}
+      <section className="ait-hero relative rounded-[2.25rem] px-5 pb-16 pt-10 sm:px-10 sm:pb-20 sm:pt-12">
+        <div className="relative mx-auto max-w-3xl space-y-6 text-center">
+          <span className="ait-chip inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-bold text-primary">
+            <Sparkles className="h-4 w-4" />
+            {t("landing.heroBadge")}
+          </span>
+          <h1 className="text-[1.7rem] font-black leading-[1.5] sm:text-4xl sm:leading-[1.45] lg:text-[2.75rem] lg:leading-[1.4]">
+            {t("landing.heroTitle").split(" ").slice(0, 2).join(" ")}{" "}
+            <span className="ait-gradient-text">
+              {t("landing.heroTitle").split(" ").slice(2).join(" ")}
             </span>
-            <h1 className="text-[1.7rem] font-black leading-[1.5] sm:text-4xl sm:leading-[1.45] lg:text-[2.75rem] lg:leading-[1.4]">
-              {t("landing.heroTitle").split(" ").slice(0, 2).join(" ")}{" "}
-              <span className="ait-gradient-text">
-                {t("landing.heroTitle").split(" ").slice(2).join(" ")}
-              </span>
-            </h1>
-            <p className="mx-auto max-w-xl text-[15px] leading-loose text-muted-foreground sm:text-lg lg:mx-0">
-              {heroSub || t("landing.heroSub")}
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
-              <Button size="lg" onClick={() => navigate("appointments")} className="h-12 rounded-full px-7 text-base shadow-lg shadow-primary/30">
-                {t("landing.ctaBook")}
-                <Arrow className="h-5 w-5" />
-              </Button>
-              <Button size="lg" variant="outline" onClick={() => navigate("courses")} className="h-12 rounded-full bg-background/70 px-7 text-base backdrop-blur">
-                {t("landing.ctaCourses")}
-              </Button>
-            </div>
-            {/* شارات الثقة */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs font-bold text-muted-foreground sm:text-[13px] lg:justify-start">
-              {trustBadges.slice(0, 3).map((b, i) => (
-                <span key={i} className="ait-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5">
-                  <b.icon className="h-4 w-4 text-primary" /> {b.label}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* المدار — شعار المركز بتاج زجاجي وأضواء عائمة */}
-          <div className="relative mx-auto flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72" aria-hidden="true">
-            <span className="ait-orb flex h-44 w-44 items-center justify-center overflow-hidden sm:h-52 sm:w-52">
-              {s?.logoBase64 ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={s.logoBase64} alt="" className="h-32 w-32 object-contain p-2 sm:h-40 sm:w-40" />
-              ) : (
-                <Stethoscope className="h-16 w-16 text-primary" />
-              )}
-            </span>
-            <span className="ait-float-chip top-2 start-0" style={{ animationDelay: "0.4s" }}>
-              <BadgeCheck className="h-4 w-4 text-primary" />
-              {t("landing.trust1")}
-            </span>
-            <span className="ait-float-chip bottom-6 end-0" style={{ animationDelay: "1.1s" }}>
-              <Stethoscope className="h-4 w-4 text-primary" />
-              {t("landing.orthoBadge")}
-            </span>
-            <span className="ait-float-chip top-[42%] -start-2 hidden sm:inline-flex" style={{ animationDelay: "1.8s" }}>
-              <ShieldCheck className="h-4 w-4 text-primary" />
-              {t("landing.trust2")}
-            </span>
+          </h1>
+          <p className="mx-auto max-w-xl text-[15px] leading-loose text-muted-foreground sm:text-lg">
+            {heroSub || t("landing.heroSub")}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Button size="lg" onClick={() => navigate("appointments")} className="h-12 rounded-full px-7 text-base shadow-lg shadow-primary/30">
+              {t("landing.ctaBook")}
+              <Arrow className="h-5 w-5" />
+            </Button>
+            <Button size="lg" variant="outline" onClick={() => navigate("courses")} className="h-12 rounded-full bg-background/70 px-7 text-base backdrop-blur">
+              {t("landing.ctaCourses")}
+            </Button>
           </div>
         </div>
 
@@ -217,7 +183,7 @@ export default function Landing({ navigate }: { navigate: Navigate }) {
       </section>
 
       {/* ── شريط الثقة المتحرك — شارات تنساب دون توقف ── */}
-      <section className="ait-marquee -mt-6 sm:-mt-8" aria-label={t("landing.heroBadge")}>
+      <section className="ait-marquee -mt-2" aria-label={t("landing.heroBadge")}>
         <div className="ait-marquee-track py-1.5">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex items-center gap-2.75 sm:gap-2.5" aria-hidden={copy === 1}>

@@ -316,8 +316,8 @@
 
 /* ══════════════ هوية مركز آيت تقرين — v6 Prism Aurora ══════════════ */
 
-/* ═══ الهيدر — Dock عائم: قرص زجاجي بزوايا كبيرة يطفو فوق الصفحة ═══
-   قراءة صلبة: خلفية عالية الكثافة + blur يغطي المحتوى الممرّ تحته */
+/* ═══ الهيدر — Dock عائم: قرص صلب غير شفاف بزوايا كبيرة يطفو فوق الصفحة ═══
+   ★ v3.30.1: خلفية صلبة 100% بلا أي شفافية — المحتوى لا يظهر خلفه إطلاقاً */
 .ait-header {
   position: fixed;
   top: 0.55rem !important;
@@ -325,9 +325,7 @@
   width: auto !important;
   border-radius: 1.35rem;
   border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--card) 80%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
+  background: var(--card);
   box-shadow: var(--shadow-pop);
   overflow: hidden;
 }
@@ -350,8 +348,54 @@
   }
 }
 .dark .ait-header {
-  background: color-mix(in oklab, var(--card) 76%, transparent);
+  background: var(--card);
   box-shadow: 0 8px 20px -8px oklch(0 0 0 / 0.5), 0 30px 70px -20px oklch(0 0 0 / 0.65), 0 0 0 1px oklch(1 0 0 / 0.07);
+}
+
+/* ═══ خط الهوية — شعيرة تدرّج براندية تُستعمل أعلى الحاويات ═══ */
+.ait-brand-line {
+  height: 3px;
+  background: var(--ait-gradient-brand);
+  background-size: 220% 100%;
+  animation: ait-flow 9s linear infinite;
+  pointer-events: none;
+}
+
+/* ═══ إطار الصفحة — حاوية أنيقة موحّدة تحيط بمحتوى كل صفحة ═══
+   ★ v3.30.1: «اطار خاص بكل صفحة» — حدود ذوقية + شعيرة هوية علوية + خلفية زجاجية خفيفة */
+.ait-page-frame {
+  position: relative;
+  border-radius: 1.6rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 42%, transparent);
+  box-shadow: var(--shadow-card);
+  padding: 0.85rem;
+}
+.ait-page-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: calc(1.6rem - 1px) calc(1.6rem - 1px) 0 0;
+  background: var(--ait-gradient-brand);
+  background-size: 220% 100%;
+  animation: ait-flow 9s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .ait-page-frame {
+    border-radius: 1.9rem;
+    padding: 1.2rem;
+  }
+  .ait-page-frame::before {
+    border-radius: calc(1.9rem - 1px) calc(1.9rem - 1px) 0 0;
+  }
+}
+.dark .ait-page-frame {
+  background: color-mix(in oklab, var(--card) 55%, transparent);
+  box-shadow: 0 10px 30px -14px oklch(0 0 0 / 0.55);
 }
 
 /* ═══ الهيرو — شفق «Prism»: شبكة نقطية + توهّج مخروطي دوّار + أضواء متعائمة ═══ */
@@ -854,17 +898,25 @@
    (قواعد وظيفية محفوظة كما هي)
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── شريط التبويبات السفلي (الجوال/التابلت < lg) — زجاج معتم بشعيرة برسمية ══ */
+/* ── شريط التبويبات السفلي (الجوال/التابلت < lg) — شريط صلب غير شفاف مثبّت أسفل الشاشة ══
+   ★ v3.30.1: خلفية صلبة 100% — لا يمرّ منه محتوى، ويبقى ثابتاً في مكانه دائماً
+   ★ v3.30.1 إصلاح جذري: position هنا كانت relative تُلغي صنف fixed — فكان الشريط
+     ينسحب مع الصفحة؛ الآن fixed بلا نقاش + هامش أمان أسفل الصفحة كي لا يغطي الفوتر */
 .ait-tabbar {
-  position: relative;
-  background: color-mix(in oklab, var(--card) 84%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
+  position: fixed !important;
+  bottom: 0 !important;
+  background: var(--card);
   border-top: 1px solid var(--border);
   box-shadow:
     0 -1px 2px oklch(0.3 0.05 292 / 0.06),
     0 -14px 34px -20px oklch(0.4 0.1 292 / 0.35);
   padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+/* مساحة أسفل الصفحة على الجوال — كي لا يغطي الشريط الثابت نهاية المحتوى */
+@media (max-width: 1023.5px) {
+  body {
+    padding-bottom: 4.5rem;
+  }
 }
 .ait-tabbar::before {
   content: "";

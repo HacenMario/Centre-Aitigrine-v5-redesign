@@ -137,9 +137,10 @@ function Shell() {
         <Header onMenu={() => setNavOpen(true)} />
         <div className="h-14 shrink-0" aria-hidden="true" />
 
-        {/* المحتوى — التمرير على body */}
-        <main id="ait-main" className="flex-1 min-w-0 w-full px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
-          <div className="ait-view mx-auto max-w-6xl" key={view + (viewId || "")}>
+        {/* المحتوى — التمرير على body — ★ v3.30.1: إطار أنيق موحّد يحيط بمحتوى كل صفحة */}
+        <main id="ait-main" className="flex-1 min-w-0 w-full px-3 pt-3 sm:px-5 sm:pt-4 lg:px-6">
+          <div className="ait-page-frame mx-auto max-w-6xl">
+            <div className="ait-view" key={view + (viewId || "")}>
             {view === "home" && <Landing navigate={navigate} />}
             {view === "login" && <Login onDone={() => navigate("home")} />}
             {view === "appointments" && <Appointments navigate={navigate} />}
@@ -173,6 +174,7 @@ function Shell() {
             {view === "about" && <InfoPage page="about" navigate={navigate} />}
             {view === "privacy" && <InfoPage page="privacy" navigate={navigate} />}
             {view === "terms" && <InfoPage page="terms" navigate={navigate} />}
+            </div>
           </div>
         </main>
 
