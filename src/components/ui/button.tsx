@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-sm shadow-primary/25 hover:shadow-md hover:shadow-primary/35 hover:brightness-[1.06] hover:-translate-y-px",
+          "bg-[linear-gradient(115deg,var(--primary),color-mix(in_oklab,var(--primary)_55%,oklch(0.62_0.21_340))_55%,color-mix(in_oklab,var(--primary)_40%,oklch(0.74_0.12_222)))] text-primary-foreground shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/35 hover:brightness-[1.08] hover:-translate-y-px bg-[length:150%_auto] hover:bg-[position:right_center] transition-[background-position,transform,box-shadow,filter] duration-300",
         destructive:
           "bg-gradient-to-br from-destructive to-destructive/85 text-white shadow-sm shadow-destructive/25 hover:shadow-md hover:shadow-destructive/35 hover:brightness-[1.06] focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:

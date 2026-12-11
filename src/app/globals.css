@@ -1,11 +1,41 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* ═══ الخطوط مستضافة محلياً (v3.6) — إصلاح جذري لتشوّه الحروف في FR/EN ═══
-   كانت الخطوط تُحمَّل من Google Fonts وقت التشغيل؛ عند تعذّر الوصول إليها
-   يلجأ المتصفح لخط بديل بأوزان ناقصة فيولّد سماكة زائفة (faux bold) وتتشوه
-   الحروف (é è ç À …) في Toast وكل الصفحات. الآن الملفات مع المشروع نفسه:
-   لا اعتماد على الشبكة، أوزان حقيقية 400-900، ومحارف مركّبة صحيحة دائماً. */
+/* ═══════════════════════════════════════════════════════════════════════
+   مركز آيت تقرين — نظام التصميم v6 «Prism Aurora»
+   إعادة تصميم كلية: بنفسجي ملكي + فوشيا + سماوي على خزف بارد
+   وضع ليلي «منتصف الليل النيلي» عميق — خط Rubik هندسي حديث
+   شريط علوي عائم (Dock) · شبكة نقطية · شفق مخروطي دوّار · شريط متحرك
+   ★ كل قواعد الوظائف والسلامة السابقة محفوظة كما هي — لا تغيير وظيفي إطلاقاً
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── الخطوط مستضافة محلياً — بلا اعتماد على الشبكة وقت التشغيل ───
+   v6: Rubik (عربي + لاتيني، أوزان متغيرة 300-900) هو الخط الأساسي الجديد،
+   ويبقى Inter و Cairo احتياطاً كاملاً لكل المحارف (é è ç …) */
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/rubik-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/rubik-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/rubik-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -28,7 +58,15 @@
   font-weight: 400 900;
   font-display: swap;
   src: url("/fonts/cairo-arabic.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/cairo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Cairo";
@@ -44,9 +82,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* خط لاتيني احترافي أولاً (é è ç …) + خط Cairo للعربية — نهاية تشوّه الحروف اللاتينية */
-  --font-sans: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
-  --font-cairo: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+  /* v6: خط Rubik الهندسي أولاً — احتياط Inter للاتينية ثم Cairo للعربية */
+  --font-sans: "Rubik", "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+  --font-cairo: "Rubik", "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -83,118 +121,113 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   مركز أيت تقرين — نظام التصميم v5 «Aurora Serene»
-   زمرّدي فاخر + ذهبي شمبانيا · زجاج ضبابي · شفق متحرك · توهّجات ناعمة
-   توافق تام مع الوضع الليلي (نص أبيض ساطع) وبكل قواعد الوظائف السابقة
-   ═══════════════════════════════════════════════════════════════ */
-
 :root {
-  --radius: 0.85rem;
+  --radius: 1rem;
 
-  /* الهوية: زمرّدي سريري فاخر */
-  --primary: oklch(0.5 0.115 170);
-  --primary-foreground: oklch(0.985 0.008 170);
-  /* الثانوي والذهبي الدافئ */
-  --secondary: oklch(0.952 0.014 85);
-  --secondary-foreground: oklch(0.3 0.045 70);
-  --accent: oklch(0.845 0.115 78);
-  --accent-foreground: oklch(0.27 0.05 65);
+  /* الهوية: بنفسجي ملكي عميق */
+  --primary: oklch(0.455 0.19 292);
+  --primary-foreground: oklch(0.985 0.005 292);
+  /* الثانوي: لافندر ناعم */
+  --secondary: oklch(0.935 0.022 295);
+  --secondary-foreground: oklch(0.33 0.06 292);
+  /* المميّز: سماوي كهربائي */
+  --accent: oklch(0.855 0.095 222);
+  --accent-foreground: oklch(0.26 0.05 235);
 
-  /* الأسطح — عاجي دافئ غير أزرق */
-  --background: oklch(0.978 0.006 105);
-  --foreground: oklch(0.215 0.025 175);
-  --card: oklch(0.995 0.003 105);
-  --card-foreground: oklch(0.215 0.025 175);
-  --popover: oklch(0.995 0.003 105);
-  --popover-foreground: oklch(0.215 0.025 175);
-  --muted: oklch(0.945 0.008 105);
-  --muted-foreground: oklch(0.465 0.025 175);
-  --destructive: oklch(0.58 0.2 25);
+  /* الأسطح — خزف بارد بميل بنفسجي خفيف */
+  --background: oklch(0.982 0.007 300);
+  --foreground: oklch(0.235 0.03 292);
+  --card: oklch(0.996 0.003 300);
+  --card-foreground: oklch(0.235 0.03 292);
+  --popover: oklch(0.996 0.003 300);
+  --popover-foreground: oklch(0.235 0.03 292);
+  --muted: oklch(0.945 0.014 298);
+  --muted-foreground: oklch(0.475 0.028 293);
+  --destructive: oklch(0.575 0.21 22);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(0.215 0.025 175 / 0.1);
-  --input: oklch(0.215 0.025 175 / 0.13);
-  --ring: oklch(0.5 0.115 170 / 0.5);
+  --border: oklch(0.35 0.05 292 / 0.12);
+  --input: oklch(0.35 0.05 292 / 0.15);
+  --ring: oklch(0.455 0.19 292 / 0.5);
 
-  --chart-1: oklch(0.5 0.115 170);
-  --chart-2: oklch(0.78 0.11 78);
-  --chart-3: oklch(0.55 0.12 200);
-  --chart-4: oklch(0.62 0.14 145);
-  --chart-5: oklch(0.64 0.16 30);
+  --chart-1: oklch(0.5 0.19 292);
+  --chart-2: oklch(0.72 0.12 222);
+  --chart-3: oklch(0.62 0.21 340);
+  --chart-4: oklch(0.78 0.14 80);
+  --chart-5: oklch(0.65 0.2 15);
 
-  --sidebar: oklch(0.988 0.004 105);
-  --sidebar-foreground: oklch(0.215 0.025 175);
-  --sidebar-primary: oklch(0.5 0.115 170);
-  --sidebar-primary-foreground: oklch(0.985 0.008 170);
-  --sidebar-accent: oklch(0.94 0.012 172);
-  --sidebar-accent-foreground: oklch(0.29 0.04 172);
-  --sidebar-border: oklch(0.215 0.025 175 / 0.1);
-  --sidebar-ring: oklch(0.5 0.115 170);
+  --sidebar: oklch(0.988 0.005 300);
+  --sidebar-foreground: oklch(0.235 0.03 292);
+  --sidebar-primary: oklch(0.455 0.19 292);
+  --sidebar-primary-foreground: oklch(0.985 0.005 292);
+  --sidebar-accent: oklch(0.94 0.02 296);
+  --sidebar-accent-foreground: oklch(0.3 0.05 292);
+  --sidebar-border: oklch(0.35 0.05 292 / 0.12);
+  --sidebar-ring: oklch(0.455 0.19 292);
 
-  /* ظلال منظومة — طبقات ملوّنة واقعية بتوهّج الهوية */
-  --shadow-xs: 0 1px 2px oklch(0.3 0.04 175 / 0.06);
-  --shadow-card: 0 1px 2px oklch(0.3 0.04 175 / 0.05), 0 10px 32px -18px oklch(0.35 0.06 175 / 0.28);
-  --shadow-lift: 0 2px 6px oklch(0.3 0.04 175 / 0.07), 0 24px 52px -22px oklch(0.35 0.06 175 / 0.34), 0 0 0 1px oklch(0.5 0.115 170 / 0.12);
-  --shadow-pop: 0 6px 16px -6px oklch(0.3 0.04 175 / 0.14), 0 28px 64px -18px oklch(0.3 0.05 175 / 0.32), 0 0 0 1px oklch(0.215 0.025 175 / 0.05);
-  --shadow-glow: 0 8px 24px -8px oklch(0.5 0.115 170 / 0.45), 0 2px 8px -2px oklch(0.5 0.115 170 / 0.3);
+  /* ظلال منظومة — توهّج بنفسجي ناعم */
+  --shadow-xs: 0 1px 2px oklch(0.3 0.05 292 / 0.06);
+  --shadow-card: 0 1px 2px oklch(0.3 0.05 292 / 0.05), 0 12px 36px -20px oklch(0.4 0.1 292 / 0.30);
+  --shadow-lift: 0 2px 8px oklch(0.3 0.05 292 / 0.07), 0 26px 56px -24px oklch(0.42 0.11 292 / 0.36), 0 0 0 1px oklch(0.455 0.19 292 / 0.14);
+  --shadow-pop: 0 8px 20px -8px oklch(0.3 0.05 292 / 0.16), 0 30px 70px -20px oklch(0.35 0.08 292 / 0.34), 0 0 0 1px oklch(0.235 0.03 292 / 0.05);
+  --shadow-glow: 0 10px 28px -10px oklch(0.455 0.19 292 / 0.50), 0 3px 10px -3px oklch(0.62 0.21 340 / 0.30);
 
   /* الحركات */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* تدرّجات الهوية — مرجع موحّد لكل الأسطح المميزة */
-  --ait-gradient-brand: linear-gradient(120deg, oklch(0.5 0.115 170), oklch(0.58 0.11 195) 45%, oklch(0.78 0.115 78));
-  --ait-gradient-deep: linear-gradient(135deg, oklch(0.34 0.075 178), oklch(0.48 0.105 172) 55%, oklch(0.42 0.09 168));
+  /* تدرّجات الهوية — مرجع موحّد: بنفسجي ← فوشيا ← سماوي */
+  --ait-gradient-brand: linear-gradient(115deg, oklch(0.455 0.19 292), oklch(0.56 0.2 338) 48%, oklch(0.74 0.12 222));
+  --ait-gradient-deep: linear-gradient(140deg, oklch(0.30 0.09 292), oklch(0.36 0.12 335) 55%, oklch(0.28 0.07 260));
 }
 
-/* ═══ الوضع الليلي — أسطح داكنة عميقة ونص أبيض ساطع ═══ */
+/* ═══ الوضع الليلي — «منتصف الليل النيلي»: أسطح داكنة عميقة ونص أبيض ساطع ═══ */
 .dark {
-  --primary: oklch(0.73 0.13 168);
-  --primary-foreground: oklch(0.17 0.03 172);
-  --secondary: oklch(0.28 0.02 172);
-  --secondary-foreground: oklch(0.96 0.005 172);
-  --accent: oklch(0.79 0.11 78);
-  --accent-foreground: oklch(0.2 0.04 62);
+  --primary: oklch(0.725 0.15 292);
+  --primary-foreground: oklch(0.175 0.04 292);
+  --secondary: oklch(0.27 0.03 293);
+  --secondary-foreground: oklch(0.95 0.008 292);
+  --accent: oklch(0.80 0.10 222);
+  --accent-foreground: oklch(0.20 0.04 235);
 
-  --background: oklch(0.163 0.016 185);
-  /* نص أبيض ساطع — طلب صريح: وضوح أعلى في الوضع الليلي */
-  --foreground: oklch(0.975 0.003 172);
-  --card: oklch(0.208 0.02 185);
-  --card-foreground: oklch(0.975 0.003 172);
-  --popover: oklch(0.218 0.02 185);
-  --popover-foreground: oklch(0.975 0.003 172);
-  --muted: oklch(0.262 0.02 185);
-  --muted-foreground: oklch(0.77 0.015 172);
-  --destructive: oklch(0.66 0.19 25);
-  --destructive-foreground: oklch(0.16 0.01 25);
+  --background: oklch(0.152 0.022 293);
+  /* نص أبيض ساطع — وضوح أعلى في الوضع الليلي (قاعدة محفوظة) */
+  --foreground: oklch(0.972 0.004 292);
+  --card: oklch(0.197 0.026 293);
+  --card-foreground: oklch(0.972 0.004 292);
+  --popover: oklch(0.207 0.026 293);
+  --popover-foreground: oklch(0.972 0.004 292);
+  --muted: oklch(0.25 0.024 293);
+  --muted-foreground: oklch(0.76 0.02 292);
+  --destructive: oklch(0.66 0.19 22);
+  --destructive-foreground: oklch(0.16 0.01 22);
 
-  --border: oklch(1 0 0 / 0.12);
-  --input: oklch(1 0 0 / 0.16);
-  --ring: oklch(0.73 0.13 168 / 0.6);
+  --border: oklch(1 0 0 / 0.13);
+  --input: oklch(1 0 0 / 0.17);
+  --ring: oklch(0.725 0.15 292 / 0.6);
 
-  --chart-1: oklch(0.73 0.13 168);
-  --chart-2: oklch(0.79 0.1 78);
-  --chart-3: oklch(0.7 0.12 200);
-  --chart-4: oklch(0.72 0.14 145);
-  --chart-5: oklch(0.7 0.16 30);
+  --chart-1: oklch(0.72 0.15 292);
+  --chart-2: oklch(0.78 0.11 222);
+  --chart-3: oklch(0.7 0.19 340);
+  --chart-4: oklch(0.8 0.13 80);
+  --chart-5: oklch(0.7 0.18 15);
 
-  --sidebar: oklch(0.183 0.018 185);
-  --sidebar-foreground: oklch(0.97 0.003 172);
-  --sidebar-primary: oklch(0.73 0.13 168);
-  --sidebar-primary-foreground: oklch(0.16 0.03 172);
-  --sidebar-accent: oklch(0.262 0.02 185);
-  --sidebar-accent-foreground: oklch(0.97 0.003 172);
+  --sidebar: oklch(0.172 0.024 293);
+  --sidebar-foreground: oklch(0.97 0.004 292);
+  --sidebar-primary: oklch(0.725 0.15 292);
+  --sidebar-primary-foreground: oklch(0.17 0.04 292);
+  --sidebar-accent: oklch(0.25 0.024 293);
+  --sidebar-accent-foreground: oklch(0.97 0.004 292);
   --sidebar-border: oklch(1 0 0 / 0.1);
-  --sidebar-ring: oklch(0.73 0.13 168);
+  --sidebar-ring: oklch(0.725 0.15 292);
 
   --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.4);
-  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.35), 0 10px 32px -18px oklch(0 0 0 / 0.55);
-  --shadow-lift: 0 2px 6px oklch(0 0 0 / 0.4), 0 24px 52px -22px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(0.73 0.13 168 / 0.16);
-  --shadow-pop: 0 6px 16px -6px oklch(0 0 0 / 0.5), 0 28px 64px -18px oklch(0 0 0 / 0.65), 0 0 0 1px oklch(1 0 0 / 0.08);
-  --shadow-glow: 0 8px 28px -8px oklch(0.73 0.13 168 / 0.4), 0 2px 10px -2px oklch(0.73 0.13 168 / 0.28);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.35), 0 12px 36px -20px oklch(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 8px oklch(0 0 0 / 0.4), 0 26px 56px -24px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(0.725 0.15 292 / 0.18);
+  --shadow-pop: 0 8px 20px -8px oklch(0 0 0 / 0.5), 0 30px 70px -20px oklch(0 0 0 / 0.65), 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-glow: 0 10px 30px -10px oklch(0.725 0.15 292 / 0.42), 0 3px 12px -3px oklch(0.7 0.19 340 / 0.28);
 
-  --ait-gradient-deep: linear-gradient(135deg, oklch(0.24 0.05 182), oklch(0.34 0.08 175) 55%, oklch(0.28 0.06 172));
+  --ait-gradient-deep: linear-gradient(140deg, oklch(0.22 0.06 292), oklch(0.30 0.09 335) 55%, oklch(0.24 0.05 262));
 }
 
 @layer base {
@@ -209,23 +242,24 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+    font-family: "Rubik", "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
     overflow-x: clip;
     text-rendering: optimizeLegibility;
-    /* خلفية حيّة خفيفة: وهج زمرّدي + ذهبي في طرفي الشاشة */
+    /* خلفية حيّة خفيفة: وهج بنفسجي وسماوي في طرفي الشاشة */
     background-image:
-      radial-gradient(1100px 520px at 110% -8%, oklch(0.845 0.115 78 / 0.07), transparent 60%),
-      radial-gradient(1000px 560px at -10% 108%, oklch(0.5 0.115 170 / 0.06), transparent 58%);
+      radial-gradient(1100px 520px at 110% -8%, oklch(0.56 0.2 338 / 0.07), transparent 60%),
+      radial-gradient(1000px 560px at -10% 108%, oklch(0.455 0.19 292 / 0.07), transparent 58%),
+      radial-gradient(800px 400px at 50% 120%, oklch(0.74 0.12 222 / 0.05), transparent 55%);
     background-attachment: fixed;
   }
   .dark body {
     background-image:
-      radial-gradient(1100px 520px at 110% -8%, oklch(0.79 0.11 78 / 0.05), transparent 60%),
-      radial-gradient(1000px 560px at -10% 108%, oklch(0.73 0.13 168 / 0.06), transparent 58%);
+      radial-gradient(1100px 520px at 110% -8%, oklch(0.56 0.2 338 / 0.06), transparent 60%),
+      radial-gradient(1000px 560px at -10% 108%, oklch(0.725 0.15 292 / 0.07), transparent 58%),
+      radial-gradient(800px 400px at 50% 120%, oklch(0.78 0.11 222 / 0.05), transparent 55%);
   }
   /* ─── حماية شاملة من تجاوز إطار الشاشة في كل حقول الإدخال والنصوص ───
-     طلب المستخدم: كل حقل إدخال نص بالموقع يجب أن يلتف السطر تلقائياً
-     ولا يتجاوز إطار الشاشة أبداً مهما طال النص */
+     كل حقل إدخال نص يلتف السطر تلقائياً ولا يتجاوز إطار الشاشة أبداً */
   input, select, textarea {
     max-width: 100%;
     min-width: 0;
@@ -246,22 +280,19 @@
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
-  /* ═══ تشوّه الحروف — الإصلاح الجذري (v3.5) ═══
-     العربية خط متصل: أي تباعد أحرف (letter-spacing) موجب أو سالب يكسر
-     اتصال الحروف ويشوّه النص. الآن: في واجهة العربية يُلغى تباعد الأحرف
-     إجمالاً (ما عدا حقول الأرقام dir=ltr)، وفي الفرنسية/الإنجليزية يبقى طبيعياً. */
+  /* ═══ تشوّه الحروف — العربية خط متصل: لا تباعد أحرف في واجهة العربية ═══ */
   html[lang="ar"] *:not(input):not(textarea) {
     letter-spacing: normal !important;
   }
-  /* v3.6: منع أي تباعد سالب في LTR أيضاً (يقصّ أول حرف ويبدو مشوّهاً) */
+  /* منع أي تباعد سالب في LTR أيضاً (يقصّ أول حرف) */
   :not(input):not(textarea)[class*="tracking-tight"],
   :not(input):not(textarea)[class*="tracking-tighter"] {
     letter-spacing: normal;
   }
-  /* v3.6: توحيد خط نوافذ التنبيه (Toast) مع خط الموقع — بلا تشوّه */
+  /* توحيد خط نوافذ التنبيه (Toast) مع خط الموقع */
   [data-sonner-toaster],
   [data-sonner-toast] {
-    font-family: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+    font-family: "Rubik", "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -269,33 +300,36 @@
     border-radius: 4px;
   }
   ::selection {
-    background: oklch(0.5 0.115 170 / 0.25);
+    background: oklch(0.455 0.19 292 / 0.25);
   }
   .dark ::selection {
-    background: oklch(0.73 0.13 168 / 0.35);
+    background: oklch(0.725 0.15 292 / 0.35);
   }
   /* تحسين تحويم الحقول في الوضعين */
   input::placeholder, textarea::placeholder {
     opacity: 0.65;
   }
   .dark input::placeholder, .dark textarea::placeholder {
-    color: oklch(0.75 0.01 172);
+    color: oklch(0.76 0.03 292);
   }
 }
 
-/* ══════════════ هوية مركز أيت تقرين — v5 Aurora Serene ══════════════ */
+/* ══════════════ هوية مركز آيت تقرين — v6 Prism Aurora ══════════════ */
 
-/* ═══ الهيدر — زجاج فاخر ضبابي مع خط شعيرة ذهبي/زمرّدي أعلى السطح ═══
-   (ما زال صلباً في القراءة: خلفية عالية الكثافة + blur يغطي المحتوى المت مرّ تحته) */
+/* ═══ الهيدر — Dock عائم: قرص زجاجي بزوايا كبيرة يطفو فوق الصفحة ═══
+   قراءة صلبة: خلفية عالية الكثافة + blur يغطي المحتوى الممرّ تحته */
 .ait-header {
-  position: relative;
-  background: color-mix(in oklab, var(--card) 82%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
-  border-bottom: 1px solid var(--border);
-  box-shadow:
-    0 1px 2px oklch(0.3 0.04 175 / 0.05),
-    0 10px 30px -18px oklch(0.35 0.06 175 / 0.3);
+  position: fixed;
+  top: 0.55rem !important;
+  inset-inline: 0.6rem !important;
+  width: auto !important;
+  border-radius: 1.35rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
 }
 .ait-header::before {
   content: "";
@@ -305,74 +339,208 @@
   height: 2.5px;
   background: var(--ait-gradient-brand);
   background-size: 220% 100%;
-  animation: ait-footer-flow 9s linear infinite;
-  opacity: 0.9;
+  animation: ait-flow 9s linear infinite;
+  opacity: 0.95;
   pointer-events: none;
 }
+@media (min-width: 640px) {
+  .ait-header {
+    top: 0.7rem !important;
+    inset-inline: 1rem !important;
+  }
+}
 .dark .ait-header {
-  box-shadow:
-    0 1px 2px oklch(0 0 0 / 0.45),
-    0 10px 30px -18px oklch(0 0 0 / 0.6);
+  background: color-mix(in oklab, var(--card) 76%, transparent);
+  box-shadow: 0 8px 20px -8px oklch(0 0 0 / 0.5), 0 30px 70px -20px oklch(0 0 0 / 0.65), 0 0 0 1px oklch(1 0 0 / 0.07);
 }
 
-/* ═══ الهيرو — شفق متحرك: أضواء زمرّدية وذهبية تتنفس بهدوء ═══ */
+/* ═══ الهيرو — شفق «Prism»: شبكة نقطية + توهّج مخروطي دوّار + أضواء متعائمة ═══ */
 .ait-hero-gradient,
 .ait-hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
   background:
-    radial-gradient(1200px 460px at 88% -12%, oklch(0.845 0.115 78 / 0.2), transparent 58%),
-    radial-gradient(1050px 560px at 6% 112%, oklch(0.5 0.115 170 / 0.15), transparent 55%),
-    linear-gradient(135deg, oklch(0.5 0.115 170 / 0.09) 0%, oklch(0.99 0.003 105) 46%, oklch(0.845 0.115 78 / 0.13) 100%);
+    radial-gradient(900px 420px at 86% -12%, oklch(0.74 0.12 222 / 0.32), transparent 55%),
+    radial-gradient(820px 460px at 6% 114%, oklch(0.56 0.2 338 / 0.22), transparent 55%),
+    linear-gradient(150deg, oklch(0.455 0.19 292 / 0.11) 0%, transparent 42%, oklch(0.56 0.2 338 / 0.09) 100%),
+    color-mix(in oklab, var(--card) 94%, transparent);
 }
-.ait-hero-gradient::before,
-.ait-hero::before,
-.ait-hero-gradient::after,
+/* شبكة نقطية تذوب عند الأطراف */
+.ait-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(oklch(0.455 0.19 292 / 0.16) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(120% 110% at 50% 0%, #000 55%, transparent 92%);
+  mask-image: radial-gradient(120% 110% at 50% 0%, #000 55%, transparent 92%);
+  pointer-events: none;
+}
+/* توهّج مخروطي دوّار ببطء — الشفق القطب */
 .ait-hero::after {
   content: "";
   position: absolute;
-  border-radius: 9999px;
-  filter: blur(60px);
   z-index: -1;
+  width: 520px;
+  height: 520px;
+  top: -240px;
+  inset-inline-end: -160px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    oklch(0.455 0.19 292 / 0.30),
+    oklch(0.56 0.2 338 / 0.28),
+    oklch(0.74 0.12 222 / 0.26),
+    oklch(0.455 0.19 292 / 0.30)
+  );
+  filter: blur(64px);
+  animation: ait-aurora-spin 20s linear infinite;
   pointer-events: none;
-}
-.ait-hero-gradient::before,
-.ait-hero::before {
-  width: 340px;
-  height: 340px;
-  top: -120px;
-  inset-inline-end: -80px;
-  background: oklch(0.845 0.115 78 / 0.4);
-  animation: ait-orb-float 11s var(--ease-out-quint) infinite alternate;
-}
-.ait-hero-gradient::after,
-.ait-hero::after {
-  width: 400px;
-  height: 400px;
-  bottom: -160px;
-  inset-inline-start: -110px;
-  background: oklch(0.5 0.115 170 / 0.32);
-  animation: ait-orb-float 13s var(--ease-out-quint) infinite alternate-reverse;
-}
-@keyframes ait-orb-float {
-  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
-  50% { transform: translate3d(-26px, 22px, 0) scale(1.08); opacity: 1; }
-  to { transform: translate3d(18px, -30px, 0) scale(1.03); opacity: 0.8; }
 }
 .dark .ait-hero-gradient,
 .dark .ait-hero {
   background:
-    radial-gradient(1200px 460px at 88% -12%, oklch(0.79 0.11 78 / 0.15), transparent 58%),
-    radial-gradient(1050px 560px at 6% 112%, oklch(0.73 0.13 168 / 0.14), transparent 55%),
-    linear-gradient(135deg, oklch(0.73 0.13 168 / 0.1) 0%, oklch(0.215 0.02 185) 48%, oklch(0.79 0.11 78 / 0.09) 100%);
+    radial-gradient(900px 420px at 86% -12%, oklch(0.78 0.11 222 / 0.16), transparent 55%),
+    radial-gradient(820px 460px at 6% 114%, oklch(0.56 0.2 338 / 0.14), transparent 55%),
+    linear-gradient(150deg, oklch(0.725 0.15 292 / 0.10) 0%, oklch(0.197 0.026 293) 46%, oklch(0.56 0.2 338 / 0.08) 100%),
+    color-mix(in oklab, var(--card) 92%, transparent);
 }
-.dark .ait-hero-gradient::before,
 .dark .ait-hero::before {
-  background: oklch(0.79 0.11 78 / 0.24);
+  background-image: radial-gradient(oklch(0.725 0.15 292 / 0.22) 1.2px, transparent 1.3px);
 }
-.dark .ait-hero-gradient::after,
 .dark .ait-hero::after {
-  background: oklch(0.73 0.13 168 / 0.26);
+  opacity: 0.75;
+}
+.ait-hero-gradient::before,
+.ait-hero-gradient::after {
+  content: none;
+}
+@keyframes ait-aurora-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── مدار الشعار: قرص زجاجي بتوهّج + أضواء عائمة حوله ── */
+.ait-orb {
+  position: relative;
+  isolation: isolate;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid oklch(1 0 0 / 0.4);
+  box-shadow:
+    0 24px 60px -20px oklch(0.455 0.19 292 / 0.45),
+    0 0 0 10px oklch(0.455 0.19 292 / 0.06),
+    0 0 0 22px oklch(0.56 0.2 338 / 0.045),
+    inset 0 0 30px oklch(0.74 0.12 222 / 0.12);
+}
+.dark .ait-orb {
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  border-color: oklch(1 0 0 / 0.14);
+  box-shadow:
+    0 24px 60px -20px oklch(0 0 0 / 0.6),
+    0 0 0 10px oklch(0.725 0.15 292 / 0.10),
+    0 0 0 22px oklch(0.56 0.2 338 / 0.06),
+    inset 0 0 30px oklch(0.78 0.11 222 / 0.10);
+}
+/* حلقة شفق دوّارة حول المدار */
+.ait-orb::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  border-radius: 9999px;
+  border: 1.5px dashed oklch(0.455 0.19 292 / 0.30);
+  animation: ait-orbit 26s linear infinite;
+  pointer-events: none;
+}
+.dark .ait-orb::before {
+  border-color: oklch(0.725 0.15 292 / 0.35);
+}
+@keyframes ait-orbit {
+  to { transform: rotate(360deg); }
+}
+/* شارة عائمة صغيرة حول المدار */
+.ait-float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--card) 78%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+  animation: ait-float-y 6s var(--ease-out-quint) infinite alternate;
+  pointer-events: none;
+}
+@keyframes ait-float-y {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(8px); }
+}
+
+/* ═══ الشريط المتحرك (Marquee) — شارات الثقة تنساب دون توقف ═══ */
+.ait-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.ait-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  width: max-content;
+  animation: ait-marquee-move 30s linear infinite;
+  will-change: transform;
+}
+.ait-marquee:hover .ait-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes ait-marquee-move {
+  to { transform: translateX(-50%); }
+}
+[dir="rtl"] .ait-marquee-track {
+  animation-name: ait-marquee-move-rtl;
+}
+@keyframes ait-marquee-move-rtl {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* ═══ ترويسة قسم — شارة صغيرة بخط هوية فوق العنوان ═══ */
+.ait-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  background: oklch(0.455 0.19 292 / 0.08);
+  border: 1px solid oklch(0.455 0.19 292 / 0.18);
+}
+.dark .ait-kicker {
+  color: oklch(0.82 0.11 292);
+  background: oklch(0.725 0.15 292 / 0.12);
+  border-color: oklch(0.725 0.15 292 / 0.25);
+}
+.ait-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--ait-gradient-brand);
+  box-shadow: 0 0 0 3px oklch(0.455 0.19 292 / 0.15);
 }
 
 /* ═══ عنوان بتدرّج الهوية + لمعان متحرك (للعناوين الكبيرة) ═══ */
@@ -388,7 +556,7 @@
   to { background-position: 200% center; }
 }
 .dark .ait-gradient-text {
-  background: linear-gradient(120deg, oklch(0.82 0.11 168), oklch(0.86 0.09 195) 45%, oklch(0.87 0.1 80));
+  background: linear-gradient(120deg, oklch(0.82 0.11 292), oklch(0.78 0.14 338) 45%, oklch(0.85 0.09 222));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -407,50 +575,80 @@
   border-color: oklch(1 0 0 / 0.1);
 }
 
-/* ═══ شريط الدعوة الختامي — عمق ومكانة مع شفق داخلي ═══ */
+/* ═══ شريط الدعوة الختامي — عمق «Prism»: بنفسجي ← فوشيا ← نيلي مع شبكة نقطية ═══ */
 .ait-cta-band {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(820px 320px at 82% 0%, oklch(0.845 0.115 78 / 0.26), transparent 55%),
-    radial-gradient(600px 300px at 12% 110%, oklch(0.75 0.12 190 / 0.22), transparent 55%),
-    linear-gradient(130deg, oklch(0.32 0.075 180) 0%, oklch(0.5 0.11 172) 55%, oklch(0.42 0.09 168) 100%);
-  box-shadow: 0 30px 60px -26px oklch(0.32 0.075 180 / 0.6);
+    radial-gradient(760px 320px at 82% -6%, oklch(0.74 0.12 222 / 0.30), transparent 55%),
+    radial-gradient(560px 300px at 10% 112%, oklch(0.62 0.22 348 / 0.32), transparent 55%),
+    linear-gradient(130deg, oklch(0.29 0.09 292) 0%, oklch(0.37 0.13 330) 52%, oklch(0.26 0.07 262) 100%);
+  box-shadow: 0 32px 64px -26px oklch(0.29 0.09 292 / 0.65);
 }
 .ait-cta-band::before {
   content: "";
   position: absolute;
-  width: 520px;
-  height: 520px;
+  inset: 0;
+  background-image: radial-gradient(oklch(1 0 0 / 0.10) 1.2px, transparent 1.3px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(120% 120% at 50% 50%, #000 40%, transparent 95%);
+  mask-image: radial-gradient(120% 120% at 50% 50%, #000 40%, transparent 95%);
+  pointer-events: none;
+}
+.ait-cta-band::after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
   top: -220px;
-  inset-inline-end: -140px;
+  inset-inline-end: -130px;
   border-radius: 9999px;
-  background: radial-gradient(circle, oklch(0.845 0.115 78 / 0.28), transparent 65%);
-  filter: blur(30px);
+  background: radial-gradient(circle, oklch(0.74 0.12 222 / 0.30), transparent 62%);
+  filter: blur(34px);
   animation: ait-orb-float 12s var(--ease-out-quint) infinite alternate;
   pointer-events: none;
 }
+@keyframes ait-orb-float {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+  50% { transform: translate3d(-26px, 22px, 0) scale(1.08); opacity: 1; }
+  to { transform: translate3d(18px, -30px, 0) scale(1.03); opacity: 0.8; }
+}
 .dark .ait-cta-band {
   background:
-    radial-gradient(820px 320px at 82% 0%, oklch(0.845 0.115 78 / 0.16), transparent 55%),
-    radial-gradient(600px 300px at 12% 110%, oklch(0.73 0.13 168 / 0.18), transparent 55%),
-    linear-gradient(130deg, oklch(0.24 0.055 182) 0%, oklch(0.36 0.085 175) 55%, oklch(0.28 0.06 172) 100%);
-  box-shadow: 0 30px 60px -26px oklch(0.15 0.04 180 / 0.75);
+    radial-gradient(760px 320px at 82% -6%, oklch(0.78 0.11 222 / 0.14), transparent 55%),
+    radial-gradient(560px 300px at 10% 112%, oklch(0.62 0.22 348 / 0.16), transparent 55%),
+    linear-gradient(130deg, oklch(0.23 0.06 292) 0%, oklch(0.30 0.09 330) 52%, oklch(0.21 0.05 262) 100%);
+  box-shadow: 0 32px 64px -26px oklch(0.12 0.05 292 / 0.8);
 }
 
-/* ═══ البطاقة الراقية — رفعة ناعمة + حافة متدرّج عند التحويم ═══ */
+/* ═══ البطاقة الراقية — سطح متدرّج + خط شعيرة علوي يزهر عند التحويم ═══ */
 .ait-card {
   position: relative;
-  background: var(--card);
+  background: linear-gradient(180deg, var(--card) 62%, color-mix(in oklab, var(--card) 88%, var(--primary) 12%));
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
   transition:
     transform 0.4s var(--ease-out-quint),
     box-shadow 0.4s var(--ease-out-quint),
     border-color 0.4s ease;
 }
+.ait-card::before {
+  /* شعيرة علوية متدرّجة تزهر عند التحويم */
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 14%;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: var(--ait-gradient-brand);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 0.4s ease, transform 0.45s var(--ease-out-quint);
+  pointer-events: none;
+}
 .ait-card::after {
-  /* إطار متدرّج يظهر عند التحويم — لمسة بريميوم خفيفة */
+  /* إطار متدرّج يظهر عند التحويم */
   content: "";
   position: absolute;
   inset: 0;
@@ -468,59 +666,75 @@
   transform: translateY(-5px);
   box-shadow: var(--shadow-lift);
 }
+.ait-card:hover::before {
+  opacity: 0.9;
+  transform: scaleX(1);
+}
 .ait-card:hover::after {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-/* ═══ شريط العدادات — سطح مميز بتدرّج هوية وهج ذهبي ═══ */
+/* ═══ شريط العدادات — لوح زجاجي بشبكة نقطية ═══ */
 .ait-stats-band {
+  position: relative;
+  isolation: isolate;
   background:
-    radial-gradient(760px 280px at 92% -20%, oklch(0.845 0.115 78 / 0.14), transparent 60%),
-    linear-gradient(120deg, oklch(0.5 0.115 170 / 0.08), oklch(0.995 0.003 105) 42%, oklch(0.845 0.115 78 / 0.1));
+    radial-gradient(700px 260px at 88% -24%, oklch(0.56 0.2 338 / 0.12), transparent 60%),
+    linear-gradient(120deg, oklch(0.455 0.19 292 / 0.08), oklch(0.996 0.003 300) 45%, oklch(0.74 0.12 222 / 0.10));
   box-shadow: var(--shadow-card);
   border: 1px solid var(--border);
 }
+.ait-stats-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(oklch(0.455 0.19 292 / 0.10) 1px, transparent 1.1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  pointer-events: none;
+}
 .dark .ait-stats-band {
   background:
-    radial-gradient(760px 280px at 92% -20%, oklch(0.79 0.11 78 / 0.12), transparent 60%),
-    linear-gradient(120deg, oklch(0.73 0.13 168 / 0.11), oklch(0.208 0.02 185) 42%, oklch(0.79 0.11 78 / 0.08));
+    radial-gradient(700px 260px at 88% -24%, oklch(0.56 0.2 338 / 0.12), transparent 60%),
+    linear-gradient(120deg, oklch(0.725 0.15 292 / 0.10), oklch(0.197 0.026 293) 45%, oklch(0.78 0.11 222 / 0.08));
 }
 .ait-stat {
   transition: transform 0.3s var(--ease-spring), background 0.3s ease;
 }
 .ait-stat:hover {
   transform: translateY(-3px) scale(1.02);
-  background: oklch(0.5 0.115 170 / 0.07);
+  background: oklch(0.455 0.19 292 / 0.07);
 }
 .dark .ait-stat:hover {
-  background: oklch(0.73 0.13 168 / 0.11);
+  background: oklch(0.725 0.15 292 / 0.11);
 }
 
-/* ═══ الفوتر — يتبع الثيم: فاتح رقيق في النهاري، داكن عميق في الليلي ═══ */
+/* ═══ الفوتر — «منتصف الليل النيلي» دائماً: عمق فاخر بنص فاتح ═══ */
 .ait-footer {
-  /* الوضع النهاري: خلفية فاتحة مائلة للهوية — كل الرموز الداخلية تتبع ثيم الصفحة */
   background:
-    radial-gradient(900px 300px at 90% -30%, oklch(0.5 0.115 170 / 0.05), transparent 60%),
-    linear-gradient(180deg, oklch(0.984 0.008 172) 0%, oklch(0.952 0.014 92) 100%);
-  color: var(--foreground);
-  border-top: 1px solid oklch(0.5 0.115 170 / 0.16);
+    radial-gradient(760px 300px at 88% -30%, oklch(0.56 0.2 338 / 0.20), transparent 60%),
+    radial-gradient(560px 240px at 8% 130%, oklch(0.74 0.12 222 / 0.10), transparent 55%),
+    linear-gradient(180deg, oklch(0.235 0.045 293) 0%, oklch(0.195 0.04 293) 100%);
+  color: oklch(0.965 0.005 292);
+  border-top: none;
+  box-shadow: 0 -20px 50px -30px oklch(0.29 0.09 292 / 0.55);
 }
 .dark .ait-footer {
-  /* الوضع الليلي: عمق داكن أنيق مع نص أبيض ساطع من ثيم الصفحة */
   background:
-    radial-gradient(900px 300px at 90% -30%, oklch(0.73 0.13 168 / 0.14), transparent 60%),
-    linear-gradient(180deg, oklch(0.243 0.03 183) 0%, oklch(0.213 0.026 183) 100%);
-  color: var(--foreground);
-  border-top: 1px solid oklch(1 0 0 / 0.07);
+    radial-gradient(760px 300px at 88% -30%, oklch(0.56 0.2 338 / 0.14), transparent 60%),
+    radial-gradient(560px 240px at 8% 130%, oklch(0.74 0.12 222 / 0.07), transparent 55%),
+    linear-gradient(180deg, oklch(0.205 0.035 293) 0%, oklch(0.165 0.028 293) 100%);
+  color: oklch(0.965 0.005 292);
 }
 .ait-footer-top {
-  /* v3.5: الشريط الفاصل بين الفوتر والمحتوى — أنيميشن جميلة دائمة:
-     تدرّج هوية متحرك + لمعة ضوئية تنساب على طول الخط */
+  /* الشريط الفاصل بين الفوتر والمحتوى — تدرّج هوية متحرك + لمعة تنساب */
   position: relative;
   overflow: hidden;
   background: var(--ait-gradient-brand);
   background-size: 200% 100%;
-  animation: ait-footer-flow 8s linear infinite;
+  animation: ait-flow 8s linear infinite;
 }
 .ait-footer-top::after {
   content: "";
@@ -529,13 +743,13 @@
   background: linear-gradient(
     100deg,
     transparent 20%,
-    oklch(0.995 0.003 105 / 0.65) 50%,
+    oklch(0.99 0.005 292 / 0.65) 50%,
     transparent 80%
   );
   transform: translateX(-100%);
   animation: ait-footer-sheen 4.5s var(--ease-out-quint) infinite;
 }
-@keyframes ait-footer-flow {
+@keyframes ait-flow {
   0% { background-position: 0% 0; }
   50% { background-position: 100% 0; }
   100% { background-position: 0% 0; }
@@ -544,18 +758,48 @@
   0% { transform: translateX(-100%); }
   60%, 100% { transform: translateX(100%); }
 }
-.dark .ait-footer-top {
-  background: linear-gradient(90deg, oklch(0.73 0.13 168), oklch(0.79 0.11 78) 55%, oklch(0.66 0.12 190));
-  background-size: 200% 100%;
+
+/* ═══ لوح اللصق (Login) — الجانب التجسيدي: شفق عميق بشبكة ومدارات ═══ */
+.ait-login-side {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(520px 300px at 85% -10%, oklch(0.74 0.12 222 / 0.28), transparent 55%),
+    radial-gradient(460px 320px at 10% 115%, oklch(0.62 0.22 348 / 0.30), transparent 55%),
+    linear-gradient(155deg, oklch(0.31 0.10 292) 0%, oklch(0.40 0.13 332) 55%, oklch(0.27 0.08 262) 100%);
+  box-shadow: var(--shadow-pop);
+}
+.ait-login-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(oklch(1 0 0 / 0.14) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(120% 120% at 50% 40%, #000 35%, transparent 95%);
+  mask-image: radial-gradient(120% 120% at 50% 40%, #000 35%, transparent 95%);
+  pointer-events: none;
+}
+.ait-login-side::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  bottom: -170px;
+  inset-inline-end: -110px;
+  border-radius: 9999px;
+  border: 1.5px dashed oklch(1 0 0 / 0.22);
+  animation: ait-orbit 30s linear infinite;
+  pointer-events: none;
 }
 
 /* ═══ لمعان الهياكل (shimmer) ═══ */
 .ait-shimmer {
   background: linear-gradient(
     100deg,
-    oklch(0.5 0.115 170 / 0.1) 30%,
-    oklch(0.5 0.115 170 / 0.22) 50%,
-    oklch(0.5 0.115 170 / 0.1) 70%
+    oklch(0.455 0.19 292 / 0.10) 30%,
+    oklch(0.455 0.19 292 / 0.22) 50%,
+    oklch(0.455 0.19 292 / 0.10) 70%
   );
   background-size: 200% 100%;
   animation: ait-shimmer-move 1.4s ease-in-out infinite;
@@ -606,36 +850,42 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   ★ v3.22.0 — واجهة التطبيق (App Mode)
-   ★ v3.22.1 — الشريط الجانبي الدائم أُزيل بطلب المراجعة:
-   درج تنقّل موحّد (Sheet) يفتح بزر ☰ في شريط التطبيق على كل الأجهزة
-   + شريط تبويبات سفلي للجوال + شريط تطبيق مدمج بالشعار الكامل
+   ★ واجهة التطبيق (App Mode) — درج تنقّل موحّد + شريط تبويبات سفلي
+   (قواعد وظيفية محفوظة كما هي)
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── شريط التبويبات السفلي (الجوال/التابلت < lg) — زجاج معتم ══ */
+/* ── شريط التبويبات السفلي (الجوال/التابلت < lg) — زجاج معتم بشعيرة برسمية ══ */
 .ait-tabbar {
-  background: color-mix(in oklab, var(--card) 82%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
+  position: relative;
+  background: color-mix(in oklab, var(--card) 84%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
   border-top: 1px solid var(--border);
   box-shadow:
-    0 -1px 2px oklch(0.3 0.04 175 / 0.05),
-    0 -10px 30px -18px oklch(0.3 0.05 175 / 0.3);
+    0 -1px 2px oklch(0.3 0.05 292 / 0.06),
+    0 -14px 34px -20px oklch(0.4 0.1 292 / 0.35);
   padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+.ait-tabbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--ait-gradient-brand);
+  background-size: 220% 100%;
+  animation: ait-flow 9s linear infinite;
+  opacity: 0.85;
+  pointer-events: none;
 }
 .dark .ait-tabbar {
   box-shadow:
     0 -1px 2px oklch(0 0 0 / 0.4),
-    0 -10px 30px -18px oklch(0 0 0 / 0.5);
-}
-
-/* ── شريط التطبيق المدمج (h-14) ── */
-.ait-header {
-  padding-inline-start: 0;
+    0 -14px 34px -20px oklch(0 0 0 / 0.5);
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   ★ v3.22.2 — ضمان مطلق لسلّم الطبقات عبر كل المتصفحات
+   ★ ضمان مطلق لسلّم الطبقات عبر كل المتصفحات
    نوافذ Radix تُرفع بقوة فوق كل عناصر الواجهة — قواعد وظيفية لا تُمس
    ═══════════════════════════════════════════════════════════════ */
 [data-slot="dialog-overlay"],
@@ -722,17 +972,17 @@ img, video, iframe {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(oklch(0.5 0.115 170 / 0.35), oklch(0.58 0.11 195 / 0.35));
+  background: linear-gradient(oklch(0.455 0.19 292 / 0.35), oklch(0.56 0.2 338 / 0.35));
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(oklch(0.5 0.115 170 / 0.6), oklch(0.58 0.11 195 / 0.6));
+  background: linear-gradient(oklch(0.455 0.19 292 / 0.6), oklch(0.56 0.2 338 / 0.6));
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: linear-gradient(oklch(0.73 0.13 168 / 0.3), oklch(0.79 0.11 78 / 0.3));
+  background: linear-gradient(oklch(0.725 0.15 292 / 0.3), oklch(0.78 0.11 222 / 0.3));
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(oklch(0.73 0.13 168 / 0.55), oklch(0.79 0.11 78 / 0.55));
+  background: linear-gradient(oklch(0.725 0.15 292 / 0.55), oklch(0.78 0.11 222 / 0.55));
 }
 
 /* ═══ إخفاء شريط التمرير داخل المعارض الأفقية ═══ */
@@ -754,7 +1004,7 @@ img, video, iframe {
   animation: ait-quickhide-shake 0.3s ease-in-out;
 }
 
-/* ═══ نافذة لحظة اطمئنان — دخول ناعم يليق بجو المركز ═══ */
+/* ═══ نافذة لحظة اطمئنان — دخول ناعم ═══ */
 @keyframes ait-re-in {
   from { opacity: 0; transform: translateY(14px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -803,12 +1053,10 @@ img, video, iframe {
 .ait-social-wa { color: #25D366; background: rgba(37, 211, 102, 0.14); }
 .ait-social-wa:hover { color: #fff; background: #25D366; }
 
-/* ═════════════ v3.3.0 — قائمة التعديلات الثانية عشرة ═════════════ */
-
-/* ═══ بطاقة «خطوتك الأولى نحو راحة البال تبدأ اليوم» — نص أبيض ساطع دائماً ═══ */
+/* ═══ بطاقة «الدعوة الختامية» — نص أبيض ساطع دائماً ═══ */
 .ait-cta-band {
-  color: oklch(0.99 0.005 105) !important;
-  text-shadow: 0 1px 3px oklch(0.3 0.06 175 / 0.35);
+  color: oklch(0.99 0.005 292) !important;
+  text-shadow: 0 1px 3px oklch(0.29 0.09 292 / 0.4);
 }
 .ait-cta-band h2,
 .ait-cta-band p {
@@ -819,7 +1067,7 @@ img, video, iframe {
   text-shadow: none;
 }
 
-/* ═══ أزرار الإغلاق (×) — نمط راقٍ موحّد: دائرة ناعمة + دوران عند التحويم ═══ */
+/* ═══ أزرار الإغلاق (×) — دائرة ناعمة + دوران عند التحويم ═══ */
 [data-slot="dialog-close"],
 [data-slot="sheet-close"],
 [data-slot="alert-dialog-close"],
@@ -848,10 +1096,10 @@ img, video, iframe {
 [data-slot="sheet-close"]:hover,
 [data-slot="alert-dialog-close"]:hover,
 [data-slot="drawer-close"]:hover {
-  background: oklch(0.66 0.19 25 / 0.12);
-  color: oklch(0.55 0.2 25) !important;
+  background: oklch(0.575 0.21 22 / 0.12);
+  color: oklch(0.55 0.21 22) !important;
   transform: rotate(90deg);
-  box-shadow: 0 2px 10px oklch(0.55 0.2 25 / 0.18);
+  box-shadow: 0 2px 10px oklch(0.55 0.21 22 / 0.18);
 }
 [data-slot="dialog-close"]:focus-visible,
 [data-slot="sheet-close"]:focus-visible,
@@ -864,17 +1112,17 @@ img, video, iframe {
 .dark [data-slot="alert-dialog-close"],
 .dark [data-slot="drawer-close"] {
   background: oklch(1 0 0 / 0.08);
-  color: oklch(0.9 0.005 105) !important;
+  color: oklch(0.9 0.005 292) !important;
 }
 .dark [data-slot="dialog-close"]:hover,
 .dark [data-slot="sheet-close"]:hover,
 .dark [data-slot="alert-dialog-close"]:hover,
 .dark [data-slot="drawer-close"]:hover {
-  background: oklch(0.66 0.19 25 / 0.2);
-  color: oklch(0.75 0.16 25) !important;
+  background: oklch(0.575 0.21 22 / 0.2);
+  color: oklch(0.75 0.17 22) !important;
 }
 
-/* ═══ الإعلانات — نمط طمأنينة ═══ */
+/* ═══ الإعلانات ═══ */
 .ait-float-ad {
   animation: ait-float-ad-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -884,16 +1132,16 @@ img, video, iframe {
 }
 .ait-ad-banner {
   background:
-    radial-gradient(500px 130px at 88% -30%, oklch(0.845 0.115 78 / 0.13), transparent 60%),
-    linear-gradient(120deg, oklch(0.5 0.115 170 / 0.07), oklch(0.995 0.003 105) 45%, oklch(0.845 0.115 78 / 0.11));
+    radial-gradient(500px 130px at 88% -30%, oklch(0.56 0.2 338 / 0.13), transparent 60%),
+    linear-gradient(120deg, oklch(0.455 0.19 292 / 0.07), oklch(0.996 0.003 300) 45%, oklch(0.74 0.12 222 / 0.11));
 }
 .dark .ait-ad-banner {
   background:
-    radial-gradient(500px 130px at 88% -30%, oklch(0.845 0.115 78 / 0.1), transparent 60%),
-    linear-gradient(120deg, oklch(0.73 0.13 168 / 0.1), oklch(0.208 0.02 185) 45%, oklch(0.845 0.115 78 / 0.08));
+    radial-gradient(500px 130px at 88% -30%, oklch(0.56 0.2 338 / 0.1), transparent 60%),
+    linear-gradient(120deg, oklch(0.725 0.15 292 / 0.1), oklch(0.197 0.026 293) 45%, oklch(0.78 0.11 222 / 0.08));
 }
 
-/* ═══ القوائم المنسدلة فوق كل النوافذ (★ v3.24.2) — قاعدة وظيفية ═══ */
+/* ═══ القوائم المنسدلة فوق كل النوافذ — قاعدة وظيفية ═══ */
 [data-radix-popper-content-wrapper] {
   z-index: 9999 !important;
 }
@@ -966,7 +1214,7 @@ img, video, iframe {
   }
 }
 
-/* ═══ ورقة الراتب — طباعة صفحة واحدة بلا صفحات فارغة (★ v3.24.1) ═══ */
+/* ═══ ورقة الراتب — طباعة صفحة واحدة بلا صفحات فارغة ═══ */
 @media print {
   body.slip-printing,
   body.slip-printing * {
@@ -1029,13 +1277,13 @@ img, video, iframe {
   }
 }
 
-/* ★ v3.20: شريط تقدم نافذة الإثبات الاجتماعي — 10 ثوانٍ حتى الإغلاق التلقائي */
+/* ═══ شريط تقدم نافذة الإثبات الاجتماعي — 10 ثوانٍ حتى الإغلاق التلقائي ═══ */
 @keyframes ait-sp-progress {
   from { width: 100%; }
   to { width: 0%; }
 }
 
-/* ★ v3.26: تأثير Bounce لطيف على شعار الشريط الإعلاني */
+/* ═══ تأثير Bounce لطيف على شعار الشريط الإعلاني ═══ */
 @keyframes ait-ad-bounce {
   0%, 100% { transform: translateY(0); }
   30% { transform: translateY(-3px); }
@@ -1058,14 +1306,14 @@ img, video, iframe {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   ★ v5 — لمسات بريميوم جديدة (خالصة للعرض: لا تلمس أي منطق)
+   ★ v6 — لمسات Prism النهائية (خالصة للعرض: لا تلمس أي منطق)
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── أزرار الهوية بتدرّج متحرك وتوهّج ── */
 .ait-btn-brand {
   background-image: var(--ait-gradient-brand);
   background-size: 180% auto;
-  color: oklch(0.985 0.008 170);
+  color: oklch(0.985 0.005 292);
   border: none;
   box-shadow: var(--shadow-glow);
   transition: background-position 0.5s var(--ease-out-quint), transform 0.25s var(--ease-spring), box-shadow 0.3s ease;
@@ -1073,13 +1321,13 @@ img, video, iframe {
 .ait-btn-brand:hover {
   background-position: right center;
   transform: translateY(-1px);
-  box-shadow: 0 12px 32px -8px oklch(0.5 0.115 170 / 0.55), 0 4px 12px -2px oklch(0.845 0.115 78 / 0.3);
+  box-shadow: 0 14px 36px -10px oklch(0.455 0.19 292 / 0.55), 0 5px 14px -3px oklch(0.62 0.22 340 / 0.32);
 }
 .ait-btn-brand:active {
   transform: translateY(0) scale(0.98);
 }
 .dark .ait-btn-brand {
-  color: oklch(0.17 0.03 172);
+  color: oklch(0.175 0.04 292);
 }
 
 /* ── بطاقة زجاجية للشارات داخل الهيرو ── */
@@ -1093,8 +1341,8 @@ img, video, iframe {
 }
 .ait-chip:hover {
   transform: translateY(-2px);
-  border-color: oklch(0.5 0.115 170 / 0.3);
-  box-shadow: 0 6px 18px -8px oklch(0.5 0.115 170 / 0.35);
+  border-color: oklch(0.455 0.19 292 / 0.32);
+  box-shadow: 0 6px 18px -8px oklch(0.455 0.19 292 / 0.35);
 }
 
 /* ── حاوية أقسام الرئيسية: عنوان بتوهّج خفيف عند التحويم ── */
@@ -1103,4 +1351,32 @@ img, video, iframe {
 }
 .ait-section-title:hover {
   color: var(--primary);
+}
+
+/* ── خط زمني «كيف تبدأ» — وصلة متقطعة بين شارات الخطوات (سطح فقط ≥ sm) ── */
+.ait-step-line {
+  position: relative;
+}
+@media (min-width: 640px) {
+  .ait-step-line::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    inset-inline-start: 50%;
+    width: calc(100% + 0.75rem);
+    height: 0;
+    border-top: 2px dashed oklch(0.455 0.19 292 / 0.30);
+    z-index: 0;
+    pointer-events: none;
+  }
+}
+.dark .ait-step-line::after {
+  border-color: oklch(0.725 0.15 292 / 0.32);
+}
+
+/* ── فاصل موجي تحت الهيرو ── */
+.ait-wave {
+  display: block;
+  width: 100%;
+  height: auto;
 }

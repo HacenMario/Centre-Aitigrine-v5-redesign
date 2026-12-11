@@ -98,7 +98,7 @@ export default function Header({ onMenu }: { onMenu?: () => void }) {
             size="sm"
             onClick={() => setHelpOpen(true)}
             title={t("important.title")}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black shadow-md shadow-amber-500/25 hover:from-amber-600 hover:to-orange-600 animate-ait-pulse px-3 h-9"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-rose-500 text-white font-black shadow-md shadow-fuchsia-600/25 hover:from-fuchsia-700 hover:to-rose-600 animate-ait-pulse px-3 h-9"
           >
             <TriangleAlert className="h-4 w-4" />
             <span className="hidden min-[480px]:inline">{t("important.badge")}</span>
@@ -109,7 +109,7 @@ export default function Header({ onMenu }: { onMenu?: () => void }) {
             onClick={() => setHelpOpen(true)}
             title={t("important.title")}
             aria-label={t("important.title")}
-            className="sm:hidden rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/25 animate-ait-pulse h-9 w-9"
+            className="sm:hidden rounded-full bg-gradient-to-r from-fuchsia-600 to-rose-500 text-white shadow-md shadow-fuchsia-600/25 animate-ait-pulse h-9 w-9"
           >
             <TriangleAlert className="h-4.5 w-4.5" />
           </Button>
