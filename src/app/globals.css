@@ -1,0 +1,1106 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ═══ الخطوط مستضافة محلياً (v3.6) — إصلاح جذري لتشوّه الحروف في FR/EN ═══
+   كانت الخطوط تُحمَّل من Google Fonts وقت التشغيل؛ عند تعذّر الوصول إليها
+   يلجأ المتصفح لخط بديل بأوزان ناقصة فيولّد سماكة زائفة (faux bold) وتتشوه
+   الحروف (é è ç À …) في Toast وكل الصفحات. الآن الملفات مع المشروع نفسه:
+   لا اعتماد على الشبكة، أوزان حقيقية 400-900، ومحارف مركّبة صحيحة دائماً. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/cairo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* خط لاتيني احترافي أولاً (é è ç …) + خط Cairo للعربية — نهاية تشوّه الحروف اللاتينية */
+  --font-sans: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+  --font-cairo: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   مركز أيت تقرين — نظام التصميم v5 «Aurora Serene»
+   زمرّدي فاخر + ذهبي شمبانيا · زجاج ضبابي · شفق متحرك · توهّجات ناعمة
+   توافق تام مع الوضع الليلي (نص أبيض ساطع) وبكل قواعد الوظائف السابقة
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --radius: 0.85rem;
+
+  /* الهوية: زمرّدي سريري فاخر */
+  --primary: oklch(0.5 0.115 170);
+  --primary-foreground: oklch(0.985 0.008 170);
+  /* الثانوي والذهبي الدافئ */
+  --secondary: oklch(0.952 0.014 85);
+  --secondary-foreground: oklch(0.3 0.045 70);
+  --accent: oklch(0.845 0.115 78);
+  --accent-foreground: oklch(0.27 0.05 65);
+
+  /* الأسطح — عاجي دافئ غير أزرق */
+  --background: oklch(0.978 0.006 105);
+  --foreground: oklch(0.215 0.025 175);
+  --card: oklch(0.995 0.003 105);
+  --card-foreground: oklch(0.215 0.025 175);
+  --popover: oklch(0.995 0.003 105);
+  --popover-foreground: oklch(0.215 0.025 175);
+  --muted: oklch(0.945 0.008 105);
+  --muted-foreground: oklch(0.465 0.025 175);
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(0.215 0.025 175 / 0.1);
+  --input: oklch(0.215 0.025 175 / 0.13);
+  --ring: oklch(0.5 0.115 170 / 0.5);
+
+  --chart-1: oklch(0.5 0.115 170);
+  --chart-2: oklch(0.78 0.11 78);
+  --chart-3: oklch(0.55 0.12 200);
+  --chart-4: oklch(0.62 0.14 145);
+  --chart-5: oklch(0.64 0.16 30);
+
+  --sidebar: oklch(0.988 0.004 105);
+  --sidebar-foreground: oklch(0.215 0.025 175);
+  --sidebar-primary: oklch(0.5 0.115 170);
+  --sidebar-primary-foreground: oklch(0.985 0.008 170);
+  --sidebar-accent: oklch(0.94 0.012 172);
+  --sidebar-accent-foreground: oklch(0.29 0.04 172);
+  --sidebar-border: oklch(0.215 0.025 175 / 0.1);
+  --sidebar-ring: oklch(0.5 0.115 170);
+
+  /* ظلال منظومة — طبقات ملوّنة واقعية بتوهّج الهوية */
+  --shadow-xs: 0 1px 2px oklch(0.3 0.04 175 / 0.06);
+  --shadow-card: 0 1px 2px oklch(0.3 0.04 175 / 0.05), 0 10px 32px -18px oklch(0.35 0.06 175 / 0.28);
+  --shadow-lift: 0 2px 6px oklch(0.3 0.04 175 / 0.07), 0 24px 52px -22px oklch(0.35 0.06 175 / 0.34), 0 0 0 1px oklch(0.5 0.115 170 / 0.12);
+  --shadow-pop: 0 6px 16px -6px oklch(0.3 0.04 175 / 0.14), 0 28px 64px -18px oklch(0.3 0.05 175 / 0.32), 0 0 0 1px oklch(0.215 0.025 175 / 0.05);
+  --shadow-glow: 0 8px 24px -8px oklch(0.5 0.115 170 / 0.45), 0 2px 8px -2px oklch(0.5 0.115 170 / 0.3);
+
+  /* الحركات */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* تدرّجات الهوية — مرجع موحّد لكل الأسطح المميزة */
+  --ait-gradient-brand: linear-gradient(120deg, oklch(0.5 0.115 170), oklch(0.58 0.11 195) 45%, oklch(0.78 0.115 78));
+  --ait-gradient-deep: linear-gradient(135deg, oklch(0.34 0.075 178), oklch(0.48 0.105 172) 55%, oklch(0.42 0.09 168));
+}
+
+/* ═══ الوضع الليلي — أسطح داكنة عميقة ونص أبيض ساطع ═══ */
+.dark {
+  --primary: oklch(0.73 0.13 168);
+  --primary-foreground: oklch(0.17 0.03 172);
+  --secondary: oklch(0.28 0.02 172);
+  --secondary-foreground: oklch(0.96 0.005 172);
+  --accent: oklch(0.79 0.11 78);
+  --accent-foreground: oklch(0.2 0.04 62);
+
+  --background: oklch(0.163 0.016 185);
+  /* نص أبيض ساطع — طلب صريح: وضوح أعلى في الوضع الليلي */
+  --foreground: oklch(0.975 0.003 172);
+  --card: oklch(0.208 0.02 185);
+  --card-foreground: oklch(0.975 0.003 172);
+  --popover: oklch(0.218 0.02 185);
+  --popover-foreground: oklch(0.975 0.003 172);
+  --muted: oklch(0.262 0.02 185);
+  --muted-foreground: oklch(0.77 0.015 172);
+  --destructive: oklch(0.66 0.19 25);
+  --destructive-foreground: oklch(0.16 0.01 25);
+
+  --border: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.16);
+  --ring: oklch(0.73 0.13 168 / 0.6);
+
+  --chart-1: oklch(0.73 0.13 168);
+  --chart-2: oklch(0.79 0.1 78);
+  --chart-3: oklch(0.7 0.12 200);
+  --chart-4: oklch(0.72 0.14 145);
+  --chart-5: oklch(0.7 0.16 30);
+
+  --sidebar: oklch(0.183 0.018 185);
+  --sidebar-foreground: oklch(0.97 0.003 172);
+  --sidebar-primary: oklch(0.73 0.13 168);
+  --sidebar-primary-foreground: oklch(0.16 0.03 172);
+  --sidebar-accent: oklch(0.262 0.02 185);
+  --sidebar-accent-foreground: oklch(0.97 0.003 172);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(0.73 0.13 168);
+
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.4);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.35), 0 10px 32px -18px oklch(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 6px oklch(0 0 0 / 0.4), 0 24px 52px -22px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(0.73 0.13 168 / 0.16);
+  --shadow-pop: 0 6px 16px -6px oklch(0 0 0 / 0.5), 0 28px 64px -18px oklch(0 0 0 / 0.65), 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-glow: 0 8px 28px -8px oklch(0.73 0.13 168 / 0.4), 0 2px 10px -2px oklch(0.73 0.13 168 / 0.28);
+
+  --ait-gradient-deep: linear-gradient(135deg, oklch(0.24 0.05 182), oklch(0.34 0.08 175) 55%, oklch(0.28 0.06 172));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    /* منع تجاوز إطار الشاشة — مع الحفاظ على sticky */
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    /* خلفية حيّة خفيفة: وهج زمرّدي + ذهبي في طرفي الشاشة */
+    background-image:
+      radial-gradient(1100px 520px at 110% -8%, oklch(0.845 0.115 78 / 0.07), transparent 60%),
+      radial-gradient(1000px 560px at -10% 108%, oklch(0.5 0.115 170 / 0.06), transparent 58%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(1100px 520px at 110% -8%, oklch(0.79 0.11 78 / 0.05), transparent 60%),
+      radial-gradient(1000px 560px at -10% 108%, oklch(0.73 0.13 168 / 0.06), transparent 58%);
+  }
+  /* ─── حماية شاملة من تجاوز إطار الشاشة في كل حقول الإدخال والنصوص ───
+     طلب المستخدم: كل حقل إدخال نص بالموقع يجب أن يلتف السطر تلقائياً
+     ولا يتجاوز إطار الشاشة أبداً مهما طال النص */
+  input, select, textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+  /* حاويات flex/grid: انكماش آمن بدل الفيضان الأفقي */
+  .flex > *, .grid > * {
+    min-width: 0;
+  }
+  p, span, a, label, li, td, th, button, blockquote, figcaption {
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, h4 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  /* ═══ تشوّه الحروف — الإصلاح الجذري (v3.5) ═══
+     العربية خط متصل: أي تباعد أحرف (letter-spacing) موجب أو سالب يكسر
+     اتصال الحروف ويشوّه النص. الآن: في واجهة العربية يُلغى تباعد الأحرف
+     إجمالاً (ما عدا حقول الأرقام dir=ltr)، وفي الفرنسية/الإنجليزية يبقى طبيعياً. */
+  html[lang="ar"] *:not(input):not(textarea) {
+    letter-spacing: normal !important;
+  }
+  /* v3.6: منع أي تباعد سالب في LTR أيضاً (يقصّ أول حرف ويبدو مشوّهاً) */
+  :not(input):not(textarea)[class*="tracking-tight"],
+  :not(input):not(textarea)[class*="tracking-tighter"] {
+    letter-spacing: normal;
+  }
+  /* v3.6: توحيد خط نوافذ التنبيه (Toast) مع خط الموقع — بلا تشوّه */
+  [data-sonner-toaster],
+  [data-sonner-toast] {
+    font-family: "Inter", "Cairo", "Segoe UI", system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: oklch(0.5 0.115 170 / 0.25);
+  }
+  .dark ::selection {
+    background: oklch(0.73 0.13 168 / 0.35);
+  }
+  /* تحسين تحويم الحقول في الوضعين */
+  input::placeholder, textarea::placeholder {
+    opacity: 0.65;
+  }
+  .dark input::placeholder, .dark textarea::placeholder {
+    color: oklch(0.75 0.01 172);
+  }
+}
+
+/* ══════════════ هوية مركز أيت تقرين — v5 Aurora Serene ══════════════ */
+
+/* ═══ الهيدر — زجاج فاخر ضبابي مع خط شعيرة ذهبي/زمرّدي أعلى السطح ═══
+   (ما زال صلباً في القراءة: خلفية عالية الكثافة + blur يغطي المحتوى المت مرّ تحته) */
+.ait-header {
+  position: relative;
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px oklch(0.3 0.04 175 / 0.05),
+    0 10px 30px -18px oklch(0.35 0.06 175 / 0.3);
+}
+.ait-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2.5px;
+  background: var(--ait-gradient-brand);
+  background-size: 220% 100%;
+  animation: ait-footer-flow 9s linear infinite;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.dark .ait-header {
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.45),
+    0 10px 30px -18px oklch(0 0 0 / 0.6);
+}
+
+/* ═══ الهيرو — شفق متحرك: أضواء زمرّدية وذهبية تتنفس بهدوء ═══ */
+.ait-hero-gradient,
+.ait-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(1200px 460px at 88% -12%, oklch(0.845 0.115 78 / 0.2), transparent 58%),
+    radial-gradient(1050px 560px at 6% 112%, oklch(0.5 0.115 170 / 0.15), transparent 55%),
+    linear-gradient(135deg, oklch(0.5 0.115 170 / 0.09) 0%, oklch(0.99 0.003 105) 46%, oklch(0.845 0.115 78 / 0.13) 100%);
+}
+.ait-hero-gradient::before,
+.ait-hero::before,
+.ait-hero-gradient::after,
+.ait-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  z-index: -1;
+  pointer-events: none;
+}
+.ait-hero-gradient::before,
+.ait-hero::before {
+  width: 340px;
+  height: 340px;
+  top: -120px;
+  inset-inline-end: -80px;
+  background: oklch(0.845 0.115 78 / 0.4);
+  animation: ait-orb-float 11s var(--ease-out-quint) infinite alternate;
+}
+.ait-hero-gradient::after,
+.ait-hero::after {
+  width: 400px;
+  height: 400px;
+  bottom: -160px;
+  inset-inline-start: -110px;
+  background: oklch(0.5 0.115 170 / 0.32);
+  animation: ait-orb-float 13s var(--ease-out-quint) infinite alternate-reverse;
+}
+@keyframes ait-orb-float {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+  50% { transform: translate3d(-26px, 22px, 0) scale(1.08); opacity: 1; }
+  to { transform: translate3d(18px, -30px, 0) scale(1.03); opacity: 0.8; }
+}
+.dark .ait-hero-gradient,
+.dark .ait-hero {
+  background:
+    radial-gradient(1200px 460px at 88% -12%, oklch(0.79 0.11 78 / 0.15), transparent 58%),
+    radial-gradient(1050px 560px at 6% 112%, oklch(0.73 0.13 168 / 0.14), transparent 55%),
+    linear-gradient(135deg, oklch(0.73 0.13 168 / 0.1) 0%, oklch(0.215 0.02 185) 48%, oklch(0.79 0.11 78 / 0.09) 100%);
+}
+.dark .ait-hero-gradient::before,
+.dark .ait-hero::before {
+  background: oklch(0.79 0.11 78 / 0.24);
+}
+.dark .ait-hero-gradient::after,
+.dark .ait-hero::after {
+  background: oklch(0.73 0.13 168 / 0.26);
+}
+
+/* ═══ عنوان بتدرّج الهوية + لمعان متحرك (للعناوين الكبيرة) ═══ */
+.ait-gradient-text {
+  background: var(--ait-gradient-brand);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ait-text-sheen 7s linear infinite;
+}
+@keyframes ait-text-sheen {
+  to { background-position: 200% center; }
+}
+.dark .ait-gradient-text {
+  background: linear-gradient(120deg, oklch(0.82 0.11 168), oklch(0.86 0.09 195) 45%, oklch(0.87 0.1 80));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ═══ لوح زجاجي عام ═══ */
+.ait-glass {
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid oklch(1 0 0 / 0.35);
+  box-shadow: var(--shadow-card);
+}
+.dark .ait-glass {
+  background: color-mix(in oklab, var(--card) 68%, transparent);
+  border-color: oklch(1 0 0 / 0.1);
+}
+
+/* ═══ شريط الدعوة الختامي — عمق ومكانة مع شفق داخلي ═══ */
+.ait-cta-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(820px 320px at 82% 0%, oklch(0.845 0.115 78 / 0.26), transparent 55%),
+    radial-gradient(600px 300px at 12% 110%, oklch(0.75 0.12 190 / 0.22), transparent 55%),
+    linear-gradient(130deg, oklch(0.32 0.075 180) 0%, oklch(0.5 0.11 172) 55%, oklch(0.42 0.09 168) 100%);
+  box-shadow: 0 30px 60px -26px oklch(0.32 0.075 180 / 0.6);
+}
+.ait-cta-band::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  top: -220px;
+  inset-inline-end: -140px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, oklch(0.845 0.115 78 / 0.28), transparent 65%);
+  filter: blur(30px);
+  animation: ait-orb-float 12s var(--ease-out-quint) infinite alternate;
+  pointer-events: none;
+}
+.dark .ait-cta-band {
+  background:
+    radial-gradient(820px 320px at 82% 0%, oklch(0.845 0.115 78 / 0.16), transparent 55%),
+    radial-gradient(600px 300px at 12% 110%, oklch(0.73 0.13 168 / 0.18), transparent 55%),
+    linear-gradient(130deg, oklch(0.24 0.055 182) 0%, oklch(0.36 0.085 175) 55%, oklch(0.28 0.06 172) 100%);
+  box-shadow: 0 30px 60px -26px oklch(0.15 0.04 180 / 0.75);
+}
+
+/* ═══ البطاقة الراقية — رفعة ناعمة + حافة متدرّج عند التحويم ═══ */
+.ait-card {
+  position: relative;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.4s var(--ease-out-quint),
+    box-shadow 0.4s var(--ease-out-quint),
+    border-color 0.4s ease;
+}
+.ait-card::after {
+  /* إطار متدرّج يظهر عند التحويم — لمسة بريميوم خفيفة */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: var(--ait-gradient-brand);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.ait-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+}
+.ait-card:hover::after {
+  opacity: 0.55;
+}
+
+/* ═══ شريط العدادات — سطح مميز بتدرّج هوية وهج ذهبي ═══ */
+.ait-stats-band {
+  background:
+    radial-gradient(760px 280px at 92% -20%, oklch(0.845 0.115 78 / 0.14), transparent 60%),
+    linear-gradient(120deg, oklch(0.5 0.115 170 / 0.08), oklch(0.995 0.003 105) 42%, oklch(0.845 0.115 78 / 0.1));
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+}
+.dark .ait-stats-band {
+  background:
+    radial-gradient(760px 280px at 92% -20%, oklch(0.79 0.11 78 / 0.12), transparent 60%),
+    linear-gradient(120deg, oklch(0.73 0.13 168 / 0.11), oklch(0.208 0.02 185) 42%, oklch(0.79 0.11 78 / 0.08));
+}
+.ait-stat {
+  transition: transform 0.3s var(--ease-spring), background 0.3s ease;
+}
+.ait-stat:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: oklch(0.5 0.115 170 / 0.07);
+}
+.dark .ait-stat:hover {
+  background: oklch(0.73 0.13 168 / 0.11);
+}
+
+/* ═══ الفوتر — يتبع الثيم: فاتح رقيق في النهاري، داكن عميق في الليلي ═══ */
+.ait-footer {
+  /* الوضع النهاري: خلفية فاتحة مائلة للهوية — كل الرموز الداخلية تتبع ثيم الصفحة */
+  background:
+    radial-gradient(900px 300px at 90% -30%, oklch(0.5 0.115 170 / 0.05), transparent 60%),
+    linear-gradient(180deg, oklch(0.984 0.008 172) 0%, oklch(0.952 0.014 92) 100%);
+  color: var(--foreground);
+  border-top: 1px solid oklch(0.5 0.115 170 / 0.16);
+}
+.dark .ait-footer {
+  /* الوضع الليلي: عمق داكن أنيق مع نص أبيض ساطع من ثيم الصفحة */
+  background:
+    radial-gradient(900px 300px at 90% -30%, oklch(0.73 0.13 168 / 0.14), transparent 60%),
+    linear-gradient(180deg, oklch(0.243 0.03 183) 0%, oklch(0.213 0.026 183) 100%);
+  color: var(--foreground);
+  border-top: 1px solid oklch(1 0 0 / 0.07);
+}
+.ait-footer-top {
+  /* v3.5: الشريط الفاصل بين الفوتر والمحتوى — أنيميشن جميلة دائمة:
+     تدرّج هوية متحرك + لمعة ضوئية تنساب على طول الخط */
+  position: relative;
+  overflow: hidden;
+  background: var(--ait-gradient-brand);
+  background-size: 200% 100%;
+  animation: ait-footer-flow 8s linear infinite;
+}
+.ait-footer-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    oklch(0.995 0.003 105 / 0.65) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: ait-footer-sheen 4.5s var(--ease-out-quint) infinite;
+}
+@keyframes ait-footer-flow {
+  0% { background-position: 0% 0; }
+  50% { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
+}
+@keyframes ait-footer-sheen {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+.dark .ait-footer-top {
+  background: linear-gradient(90deg, oklch(0.73 0.13 168), oklch(0.79 0.11 78) 55%, oklch(0.66 0.12 190));
+  background-size: 200% 100%;
+}
+
+/* ═══ لمعان الهياكل (shimmer) ═══ */
+.ait-shimmer {
+  background: linear-gradient(
+    100deg,
+    oklch(0.5 0.115 170 / 0.1) 30%,
+    oklch(0.5 0.115 170 / 0.22) 50%,
+    oklch(0.5 0.115 170 / 0.1) 70%
+  );
+  background-size: 200% 100%;
+  animation: ait-shimmer-move 1.4s ease-in-out infinite;
+}
+@keyframes ait-shimmer-move {
+  from { background-position: 180% 0; }
+  to { background-position: -20% 0; }
+}
+
+/* ═══ نبض زر «هام جدا» — لفت انتباه راقٍ بلا إزعاج ═══ */
+@keyframes ait-pulse-soft {
+  0%, 100% { transform: scale(1); filter: saturate(1); }
+  50% { transform: scale(1.045); filter: saturate(1.2); }
+}
+.animate-ait-pulse {
+  animation: ait-pulse-soft 2.4s var(--ease-out-quint) infinite;
+}
+
+/* ═══ حركة دخول الصفحة — آمنة: بلا fill-mode يحبس transform ═══ */
+@keyframes ait-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ait-view > * {
+  animation: ait-fade-up 0.5s var(--ease-out-quint) backwards;
+}
+.ait-view > *:nth-child(2) { animation-delay: 0.06s; }
+.ait-view > *:nth-child(3) { animation-delay: 0.12s; }
+.ait-view > *:nth-child(n+4) { animation-delay: 0.16s; }
+
+/* ═══ حقول اللغات الثلاث — حاوية موحّدة ═══ */
+.ait-tri {
+  gap: 0.5rem;
+}
+
+/* ═══ نافذة التقييمات ═══ */
+.ait-rate-summary {
+  box-shadow: var(--shadow-xs);
+}
+.ait-rate-list {
+  overscroll-behavior: contain;
+}
+
+/* ═══ القائمة الجانبية — تمرير كامل ناعم ═══ */
+.ait-sidebar-scroll {
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ★ v3.22.0 — واجهة التطبيق (App Mode)
+   ★ v3.22.1 — الشريط الجانبي الدائم أُزيل بطلب المراجعة:
+   درج تنقّل موحّد (Sheet) يفتح بزر ☰ في شريط التطبيق على كل الأجهزة
+   + شريط تبويبات سفلي للجوال + شريط تطبيق مدمج بالشعار الكامل
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── شريط التبويبات السفلي (الجوال/التابلت < lg) — زجاج معتم ══ */
+.ait-tabbar {
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border-top: 1px solid var(--border);
+  box-shadow:
+    0 -1px 2px oklch(0.3 0.04 175 / 0.05),
+    0 -10px 30px -18px oklch(0.3 0.05 175 / 0.3);
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+.dark .ait-tabbar {
+  box-shadow:
+    0 -1px 2px oklch(0 0 0 / 0.4),
+    0 -10px 30px -18px oklch(0 0 0 / 0.5);
+}
+
+/* ── شريط التطبيق المدمج (h-14) ── */
+.ait-header {
+  padding-inline-start: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ★ v3.22.2 — ضمان مطلق لسلّم الطبقات عبر كل المتصفحات
+   نوافذ Radix تُرفع بقوة فوق كل عناصر الواجهة — قواعد وظيفية لا تُمس
+   ═══════════════════════════════════════════════════════════════ */
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"],
+[data-slot="sheet-overlay"],
+[data-slot="drawer-overlay"] {
+  z-index: 300 !important;
+}
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="sheet-content"],
+[data-slot="drawer-content"] {
+  z-index: 310 !important;
+}
+[data-slot="popover-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="select-content"],
+[data-slot="hover-card-content"],
+[data-slot="tooltip-content"],
+[data-slot="context-menu-content"],
+[data-slot="menubar-content"],
+[data-slot="navigation-menu-content"] {
+  z-index: 320 !important;
+}
+.ait-tabbar,
+.ait-floaters {
+  transition: opacity 0.18s ease;
+}
+body[data-scroll-locked] .ait-tabbar,
+body[data-scroll-locked] .ait-floaters {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ═══ أزرار تعمل حتى بشاشة صغيرة — مساحة لمس مريحة ═══ */
+button,
+a[role="button"] {
+  min-height: 34px;
+}
+
+/* ═══ الحفاظ على حدود الشاشة في الجوال ═══ */
+img, video, iframe {
+  max-width: 100%;
+}
+
+/* ═══ منع تكبير النص في iOS عند الإدخال ═══ */
+@media (max-width: 640px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* ═══ هوامش آمنة لأجهزة النوتش ═══ */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* ═══ احترام تفضيل تقليل الحركة ═══ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ═══ تحسين اللمس: تمرير أفقي سلس بالقصور الذاتي ═══ */
+.snap-x {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* ═══ شريط تمرير أنيق على هوية المركز ═══ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(oklch(0.5 0.115 170 / 0.35), oklch(0.58 0.11 195 / 0.35));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(oklch(0.5 0.115 170 / 0.6), oklch(0.58 0.11 195 / 0.6));
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(oklch(0.73 0.13 168 / 0.3), oklch(0.79 0.11 78 / 0.3));
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(oklch(0.73 0.13 168 / 0.55), oklch(0.79 0.11 78 / 0.55));
+}
+
+/* ═══ إخفاء شريط التمرير داخل المعارض الأفقية ═══ */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ═══ اهتزاز حاسبة الإخفاء السريع عند خطأ الحساب ═══ */
+@keyframes ait-quickhide-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.ait-quickhide-shake {
+  animation: ait-quickhide-shake 0.3s ease-in-out;
+}
+
+/* ═══ نافذة لحظة اطمئنان — دخول ناعم يليق بجو المركز ═══ */
+@keyframes ait-re-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ait-re-enter {
+  animation: ait-re-in 0.55s var(--ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+@keyframes ait-re-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+.ait-re-glow {
+  animation: ait-re-glow 3.2s ease-in-out infinite;
+}
+
+/* ═══ أيقونات التواصل الاجتماعي — ألوان العلامات الرسمية دائماً (عرب + داكن) ═══ */
+.ait-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.ait-social:hover { transform: scale(1.1); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+.ait-social:active { transform: scale(0.95); }
+
+.ait-social-fb { color: #1877F2; background: rgba(24, 119, 242, 0.12); }
+.ait-social-fb:hover { color: #fff; background: #1877F2; }
+
+.ait-social-ig { color: #E4405F; background: rgba(228, 64, 95, 0.12); }
+.ait-social-ig:hover { color: #fff; background: #E4405F; }
+
+/* تيك توك: أسود في النهاري / أبيض في الليلي — دائماً بلون العلامة الحقيقي */
+.ait-social-tt { color: #000000; background: rgba(0, 0, 0, 0.08); }
+.ait-social-tt:hover { color: #fff; background: #000000; }
+.dark .ait-social-tt { color: #ffffff; background: rgba(255, 255, 255, 0.14); }
+.dark .ait-social-tt:hover { color: #000; background: #ffffff; }
+
+.ait-social-yt { color: #FF0000; background: rgba(255, 0, 0, 0.12); }
+.ait-social-yt:hover { color: #fff; background: #FF0000; }
+
+.ait-social-tg { color: #26A5E4; background: rgba(38, 165, 228, 0.12); }
+.ait-social-tg:hover { color: #fff; background: #26A5E4; }
+
+.ait-social-wa { color: #25D366; background: rgba(37, 211, 102, 0.14); }
+.ait-social-wa:hover { color: #fff; background: #25D366; }
+
+/* ═════════════ v3.3.0 — قائمة التعديلات الثانية عشرة ═════════════ */
+
+/* ═══ بطاقة «خطوتك الأولى نحو راحة البال تبدأ اليوم» — نص أبيض ساطع دائماً ═══ */
+.ait-cta-band {
+  color: oklch(0.99 0.005 105) !important;
+  text-shadow: 0 1px 3px oklch(0.3 0.06 175 / 0.35);
+}
+.ait-cta-band h2,
+.ait-cta-band p {
+  color: inherit !important;
+}
+.ait-cta-band .ait-cta-btn {
+  color: var(--foreground) !important;
+  text-shadow: none;
+}
+
+/* ═══ أزرار الإغلاق (×) — نمط راقٍ موحّد: دائرة ناعمة + دوران عند التحويم ═══ */
+[data-slot="dialog-close"],
+[data-slot="sheet-close"],
+[data-slot="alert-dialog-close"],
+[data-slot="drawer-close"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px !important;
+  background: var(--muted);
+  color: var(--muted-foreground) !important;
+  opacity: 1 !important;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s ease, box-shadow 0.2s ease;
+}
+[data-slot="dialog-close"] svg,
+[data-slot="sheet-close"] svg,
+[data-slot="alert-dialog-close"] svg,
+[data-slot="drawer-close"] svg {
+  width: 1rem;
+  height: 1rem;
+}
+[data-slot="dialog-close"]:hover,
+[data-slot="sheet-close"]:hover,
+[data-slot="alert-dialog-close"]:hover,
+[data-slot="drawer-close"]:hover {
+  background: oklch(0.66 0.19 25 / 0.12);
+  color: oklch(0.55 0.2 25) !important;
+  transform: rotate(90deg);
+  box-shadow: 0 2px 10px oklch(0.55 0.2 25 / 0.18);
+}
+[data-slot="dialog-close"]:focus-visible,
+[data-slot="sheet-close"]:focus-visible,
+[data-slot="alert-dialog-close"]:focus-visible,
+[data-slot="drawer-close"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.dark [data-slot="dialog-close"],
+.dark [data-slot="sheet-close"],
+.dark [data-slot="alert-dialog-close"],
+.dark [data-slot="drawer-close"] {
+  background: oklch(1 0 0 / 0.08);
+  color: oklch(0.9 0.005 105) !important;
+}
+.dark [data-slot="dialog-close"]:hover,
+.dark [data-slot="sheet-close"]:hover,
+.dark [data-slot="alert-dialog-close"]:hover,
+.dark [data-slot="drawer-close"]:hover {
+  background: oklch(0.66 0.19 25 / 0.2);
+  color: oklch(0.75 0.16 25) !important;
+}
+
+/* ═══ الإعلانات — نمط طمأنينة ═══ */
+.ait-float-ad {
+  animation: ait-float-ad-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ait-float-ad-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ait-ad-banner {
+  background:
+    radial-gradient(500px 130px at 88% -30%, oklch(0.845 0.115 78 / 0.13), transparent 60%),
+    linear-gradient(120deg, oklch(0.5 0.115 170 / 0.07), oklch(0.995 0.003 105) 45%, oklch(0.845 0.115 78 / 0.11));
+}
+.dark .ait-ad-banner {
+  background:
+    radial-gradient(500px 130px at 88% -30%, oklch(0.845 0.115 78 / 0.1), transparent 60%),
+    linear-gradient(120deg, oklch(0.73 0.13 168 / 0.1), oklch(0.208 0.02 185) 45%, oklch(0.845 0.115 78 / 0.08));
+}
+
+/* ═══ القوائم المنسدلة فوق كل النوافذ (★ v3.24.2) — قاعدة وظيفية ═══ */
+[data-radix-popper-content-wrapper] {
+  z-index: 9999 !important;
+}
+[data-radix-select-content],
+[data-radix-dropdown-menu-content],
+[data-radix-popover-content] {
+  z-index: 9999 !important;
+}
+
+/* ═══ الطباعة / PDF — طباعة محتوى الوثيقة فقط لا كامل الواجهة ═══ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  html, body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  /* إخفاء كل الواجهة: الهيدر، القائمة الجانبية، الفوتر، لوحة الإعداد، الأزرار */
+  body * {
+    visibility: hidden !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  /* إظهار معاينة الوثيقة وحدها في أعلى الصفحة */
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+  .print-area {
+    position: absolute !important;
+    inset-inline-start: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+  }
+  /* الوثيقة تُطبع دائماً بالأسود على الأبيض حتى في الوضع الليلي */
+  .print-area,
+  .print-area * {
+    background: transparent !important;
+    color: #000 !important;
+    border-color: #444 !important;
+  }
+  .print-area .text-muted-foreground {
+    color: #3a3a3a !important;
+  }
+  .print-area .text-primary,
+  .print-area .text-primary\/90 {
+    color: #000 !important;
+  }
+  .print-area .decoration-primary\/40 {
+    text-decoration-color: #666 !important;
+  }
+  /* حفظ الألوان بدقة ورفع جودة النص المطبوع */
+  * {
+    -webkit-print-color-adjust: economy !important;
+    print-color-adjust: economy !important;
+  }
+}
+
+/* ═══ ورقة الراتب — طباعة صفحة واحدة بلا صفحات فارغة (★ v3.24.1) ═══ */
+@media print {
+  body.slip-printing,
+  body.slip-printing * {
+    visibility: visible !important;
+  }
+  body.slip-printing > *:not(.slip-root) {
+    display: none !important;
+  }
+  body.slip-printing .slip-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: auto !important;
+    display: block !important;
+  }
+  body.slip-printing .slip-root > div {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  body.slip-printing .slip-sheet {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    max-height: none !important;
+  }
+  .slip-no-print {
+    display: none !important;
+  }
+  body.slip-printing .slip-sheet,
+  body.slip-printing .slip-sheet * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #333 !important;
+  }
+  /* تظليل رمادي فاتح أنيق للرؤوس والصفوف المهمة */
+  body.slip-printing .slip-sheet .bg-gray-900 {
+    background: #ececec !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.slip-printing .slip-sheet .bg-gray-50,
+  body.slip-printing .slip-sheet .bg-gray-100 {
+    background: #f2f2f2 !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.slip-printing .slip-sheet img {
+    max-height: 60px !important;
+    width: auto !important;
+  }
+}
+
+/* ★ v3.20: شريط تقدم نافذة الإثبات الاجتماعي — 10 ثوانٍ حتى الإغلاق التلقائي */
+@keyframes ait-sp-progress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+/* ★ v3.26: تأثير Bounce لطيف على شعار الشريط الإعلاني */
+@keyframes ait-ad-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-3px); }
+  55% { transform: translateY(0); }
+  75% { transform: translateY(-2px); }
+}
+@-webkit-keyframes ait-ad-bounce {
+  0%, 100% { -webkit-transform: translateY(0); }
+  30% { -webkit-transform: translateY(-3px); }
+  55% { -webkit-transform: translateY(0); }
+  75% { -webkit-transform: translateY(-2px); }
+}
+.ait-ad-bounce {
+  animation: ait-ad-bounce 2.6s ease-in-out infinite;
+  -webkit-animation: ait-ad-bounce 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ait-ad-bounce { animation: none; -webkit-animation: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ★ v5 — لمسات بريميوم جديدة (خالصة للعرض: لا تلمس أي منطق)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── أزرار الهوية بتدرّج متحرك وتوهّج ── */
+.ait-btn-brand {
+  background-image: var(--ait-gradient-brand);
+  background-size: 180% auto;
+  color: oklch(0.985 0.008 170);
+  border: none;
+  box-shadow: var(--shadow-glow);
+  transition: background-position 0.5s var(--ease-out-quint), transform 0.25s var(--ease-spring), box-shadow 0.3s ease;
+}
+.ait-btn-brand:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -8px oklch(0.5 0.115 170 / 0.55), 0 4px 12px -2px oklch(0.845 0.115 78 / 0.3);
+}
+.ait-btn-brand:active {
+  transform: translateY(0) scale(0.98);
+}
+.dark .ait-btn-brand {
+  color: oklch(0.17 0.03 172);
+}
+
+/* ── بطاقة زجاجية للشارات داخل الهيرو ── */
+.ait-chip {
+  background: color-mix(in oklab, var(--card) 75%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ait-chip:hover {
+  transform: translateY(-2px);
+  border-color: oklch(0.5 0.115 170 / 0.3);
+  box-shadow: 0 6px 18px -8px oklch(0.5 0.115 170 / 0.35);
+}
+
+/* ── حاوية أقسام الرئيسية: عنوان بتوهّج خفيف عند التحويم ── */
+.ait-section-title {
+  transition: color 0.3s ease;
+}
+.ait-section-title:hover {
+  color: var(--primary);
+}
